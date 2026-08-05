@@ -1,0 +1,124 @@
+{
+  "app": { "name": "Hasad" },
+  "nav": {
+    "home": "Home",
+    "tasks": "Tasks",
+    "punishments": "Penalties",
+    "city": "City",
+    "stats": "Stats"
+  },
+  "home": {
+    "today": "Today's Tasks",
+    "progress": "{{done}} of {{total}}",
+    "nextMilestone": "{{days}} days to {{milestone}}",
+    "timeAlert": "Tasks need {{needed}}h but you have {{available}}h — adjust your plan",
+    "allDone": "All tasks done for today!"
+  },
+  "tasks": {
+    "add": "Add Task",
+    "edit": "Edit",
+    "delete": "Delete",
+    "name": "Task name",
+    "category": "Category",
+    "recurrence": "Recurrence",
+    "daily": "Daily",
+    "weekly": "Weekly",
+    "monthly": "Monthly",
+    "priority": "Priority",
+    "urgent": "Urgent",
+    "important": "Important",
+    "flexible": "Flexible",
+    "estimatedTime": "Estimated time",
+    "deadline": "Deadline",
+    "habitAcquired": "Habit acquired"
+  },
+  "punishments": {
+    "title": "Penalties",
+    "pending": "Pending",
+    "completed": "Completed",
+    "missed": "You missed {{name}} — penalty ready",
+    "done": "Done!",
+    "start": "Start"
+  },
+  "city": {
+    "title": "Your City",
+    "castle": "Castle",
+    "badges": "Badges"
+  },
+  "stats": {
+    "title": "Statistics",
+    "completionRate": "Completion Rate",
+    "streak": "Streak",
+    "currentStreak": "Current",
+    "longestStreak": "Longest",
+    "strengths": "Strengths",
+    "weaknesses": "Weaknesses"
+  },
+  "milestones": {
+    "spark": "Spark",
+    "launch": "Launch",
+    "steady": "Steady",
+    "habit": "Habit"
+  },
+  "settings": {
+    "title": "Settings",
+    "level": "Level",
+    "beginner": "Beginner",
+    "intermediate": "Intermediate",
+    "advanced": "Advanced",
+    "language": "Language",
+    "theme": "Theme",
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System",
+    "reset": "Reset Data"
+  },
+  "onboarding": {
+    "welcome": "Welcome to Hasad",
+    "welcomeDesc": "Organize your tasks and build positive habits",
+    "addTasks": "Add Your Tasks",
+    "addTasksDesc": "Set your daily, weekly, and monthly tasks",
+    "punishmentsIntro": "Beneficial Penalties",
+    "punishmentsDesc": "Miss a task — your penalty benefits you physically and mentally",
+    "cityIntro": "Build Your City",
+    "cityDesc": "Your achievements build a virtual castle and city",
+    "start": "Start Now",
+    "next": "Next",
+    "selectLevel": "Choose your level"
+  },
+  "quotes": {
+    "taskDone": [
+      "Well done! Every step gets you closer",
+      "Excellent! Keep going",
+      "Great work! You're closer than you think",
+      "This is how habits are built — step by step",
+      "Another achievement added to your record"
+    ],
+    "allDone": [
+      "Perfect day! Proud of you",
+      "Everything done — you deserve rest",
+      "Full day with no delays — this is consistency",
+      "100% today — your city is flourishing"
+    ],
+    "duas": [
+      "May Allah bless your time and work",
+      "O Allah, help me remember You, thank You, and worship You well",
+      "Whoever strives will find, whoever plants will harvest",
+      "Say: My Lord, increase me in knowledge",
+      "Indeed, Allah does not waste the reward of those who do good"
+    ],
+    "punishmentDone": [
+      "The penalty is an opportunity — you benefited physically and mentally",
+      "You turned a setback into a gain — that's the spirit",
+      "Penalty done! Come back stronger"
+    ]
+  },
+  "categories": {
+    "sports": "Sports",
+    "worship": "Worship",
+    "study": "Study",
+    "work": "Work",
+    "health": "Health",
+    "reading": "Reading"
+  }
+}

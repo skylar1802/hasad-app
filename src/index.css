@@ -1,0 +1,14 @@
+@import 'tailwindcss';
+
+/* Tailwind v4 defaults dark: to a prefers-color-scheme media query. This
+   project toggles a `.dark` class on <html> (see App.jsx) based on the
+   user's explicit theme setting, so we opt back into the class strategy. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+html {
+  direction: rtl;
+}
+
+html[dir='ltr'] {
+  direction: ltr;
+}
