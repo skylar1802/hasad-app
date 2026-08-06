@@ -12,6 +12,16 @@
    it still documents intent for anything that does consume it. */
 @theme {
   --font-sans: 'Segoe UI', Tahoma, sans-serif;
+  --animate-slide-up: slide-up 0.25s ease-out;
+}
+
+/* Bottom-sheet entrance used by Modal (src/components/Common/Modal.jsx).
+   Defined as a v4 theme animation (not a plain @keyframes) so the
+   `animate-slide-up` utility class is actually generated — see the
+   --font-sans note above for why CSS-first @theme is required here. */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 html {
