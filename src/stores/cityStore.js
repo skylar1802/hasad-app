@@ -1,0 +1,67 @@
+import { create } from 'zustand';
+import { db } from '../db/database';
+
+export const useCityStore = create((set, get) => ({
+  castle: { level: 1, progress: 0 },
+  buildings: [],
+  badges: [],
+
+  getLevelFromProgress: (progress) => {
+    if (progress >= 100) return 5;
+    if (progress >= 75) return 4;
+    if (progress >= 50) return 3;
+    if (progress >= 25) return 2;
+    return 1;
+  },
+
+  loadCity: async () => {
+    const castle = await db.castle.toCollection().first();
+    const buildings = await db.cityBuildings.toArray();
+    const badges = await db.badges.toArray();
+    set({
+      castle: castle || { level: 1, progress: 0 },
+      buildings,
+      badges,
+    });
+  },
+
+  updateCityProgress: async () => {
+    const today = new Date().toISOString().split('T')[0];
+    const completions = await db.taskCompletions.toArray();
+    const todayCompletions = completions.filter((c) => c.completedAt.startsWith(today));
+    const tasks = await db.tasks.toArray();
+
+    if (tasks.length === 0) return;
+
+    const overallRate = Math.round((todayCompletions.length / tasks.length) * 100);
+    const castle = await db.castle.toCollection().first();
+    if (castle) {
+      const newProgress = Math.max(castle.progress, overallRate);
+      const newLevel = get().getLevelFromProgress(newProgress);
+      await db.castle.update(castle.id, { progress: newProgress, level: newLevel, overallCompletionRate: overallRate });
+    }
+
+    const categories = await db.categories.toArray();
+    for (const cat of categories) {
+      const catTasks = tasks.filter((t) => t.categoryId === cat.id);
+      if (catTasks.length === 0) continue;
+
+      const catCompletions = todayCompletions.filter((c) =>
+        catTasks.some((t) => t.id === c.taskId)
+      );
+      const catRate = Math.round((catCompletions.length / catTasks.length) * 100);
+
+      let building = await db.cityBuildings.where('categoryId').equals(cat.id).first();
+      if (!building) {
+        await db.cityBuildings.add({ categoryId: cat.id, level: 1, progress: 0 });
+        building = await db.cityBuildings.where('categoryId').equals(cat.id).first();
+      }
+
+      const newProgress = Math.max(building.progress, catRate);
+      const newLevel = get().getLevelFromProgress(newProgress);
+      await db.cityBuildings.update(building.id, { progress: newProgress, level: newLevel });
+    }
+
+    await get().loadCity();
+  },
+}));
