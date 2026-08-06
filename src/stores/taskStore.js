@@ -32,4 +32,18 @@ export const useTaskStore = create((set) => ({
   addCategory: async (data) => {
     await db.categories.add({ ...data, isDefault: false });
   },
+
+  completeTask: async (taskId, actualMinutes = null) => {
+    await db.taskCompletions.add({
+      taskId,
+      completedAt: new Date().toISOString(),
+      actualMinutes,
+    });
+  },
+
+  getTodayCompletions: async () => {
+    const today = new Date().toISOString().split('T')[0];
+    const all = await db.taskCompletions.toArray();
+    return all.filter((c) => c.completedAt.startsWith(today));
+  },
 }));
