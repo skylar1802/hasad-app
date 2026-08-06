@@ -1,0 +1,66 @@
+import { useState, useEffect, useRef } from 'react';
+
+export default function ExerciseTimer({ punishment, onComplete }) {
+  const [remaining, setRemaining] = useState(punishment.durationSeconds);
+  const [running, setRunning] = useState(false);
+  const intervalRef = useRef(null);
+
+  useEffect(() => {
+    if (!running) return;
+    intervalRef.current = setInterval(() => {
+      setRemaining((r) => {
+        if (r <= 1) {
+          clearInterval(intervalRef.current);
+          setRunning(false);
+          return 0;
+        }
+        return r - 1;
+      });
+    }, 1000);
+    return () => clearInterval(intervalRef.current);
+  }, [running]);
+
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+  const progress = 1 - remaining / punishment.durationSeconds;
+
+  return (
+    <div className="flex flex-col items-center gap-6 py-6">
+      <h2 className="text-xl font-bold text-gray-900 dark:text-gray-100">{punishment.description}</h2>
+
+      <div className="relative w-48 h-48">
+        <svg className="w-full h-full -rotate-90" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="4" className="text-gray-200 dark:text-gray-700" />
+          <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" strokeWidth="4"
+            className="text-amber-500"
+            strokeDasharray={`${progress * 283} 283`}
+            strokeLinecap="round"
+          />
+        </svg>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <span className="text-3xl font-bold text-gray-900 dark:text-gray-100 font-mono tabular-nums">
+            {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+          </span>
+        </div>
+      </div>
+
+      {!running && remaining === punishment.durationSeconds && (
+        <button onClick={() => setRunning(true)}
+          className="px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">
+          ابدأ
+        </button>
+      )}
+
+      {!running && remaining === 0 && (
+        <button onClick={onComplete}
+          className="px-8 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-sm">
+          أنجزت!
+        </button>
+      )}
+
+      {running && (
+        <p className="text-sm text-gray-500 animate-pulse">جاري التنفيذ...</p>
+      )}
+    </div>
+  );
+}
