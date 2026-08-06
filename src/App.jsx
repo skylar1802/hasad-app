@@ -36,7 +36,7 @@ export default function App() {
   if (!onboardingCompleted) return <Onboarding />;
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/hasad-app">
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/tasks" element={<Tasks />} />
