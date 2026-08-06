@@ -38,12 +38,22 @@
     "completed": "مكتملة",
     "missed": "فاتتك مهمة {{name}} — عقوبتك جاهزة",
     "done": "أنجزت!",
-    "start": "ابدأ"
+    "start": "ابدأ",
+    "noPending": "لا توجد عقوبات معلّقة",
+    "noCompleted": "لا توجد عقوبات مكتملة",
+    "times": "مرة",
+    "minutes": "دقيقة",
+    "inProgress": "جاري التنفيذ..."
   },
   "city": {
     "title": "مدينتك",
     "castle": "القلعة",
-    "badges": "الأوسمة"
+    "badges": "الأوسمة",
+    "stage": "المرحلة {{n}} من 5",
+    "buildings": "المباني",
+    "stageLabel": "المرحلة {{n}}",
+    "noBadges": "لا توجد أوسمة بعد — استمر!",
+    "comingSoon": "قريباً..."
   },
   "stats": {
     "title": "الإحصائيات",

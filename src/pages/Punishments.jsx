@@ -47,7 +47,7 @@ export default function Punishments() {
         ))}
         {list.length === 0 && (
           <p className="text-center text-gray-400 py-12 text-sm">
-            {tab === 'pending' ? 'لا توجد عقوبات معلّقة' : 'لا توجد عقوبات مكتملة'}
+            {tab === 'pending' ? t('punishments.noPending') : t('punishments.noCompleted')}
           </p>
         )}
       </div>

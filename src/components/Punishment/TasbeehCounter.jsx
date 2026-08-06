@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function TasbeehCounter({ target, label, onComplete }) {
+  const { t } = useTranslation();
   const [count, setCount] = useState(0);
   const done = count >= target;
 
@@ -32,7 +34,7 @@ export default function TasbeehCounter({ target, label, onComplete }) {
       {done && (
         <button onClick={onComplete}
           className="px-8 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-sm">
-          أنجزت!
+          {t('punishments.done')}
         </button>
       )}
     </div>

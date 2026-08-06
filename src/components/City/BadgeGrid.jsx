@@ -7,7 +7,7 @@ export default function BadgeGrid({ badges }) {
   const { t } = useTranslation();
 
   if (badges.length === 0) {
-    return <p className="text-center text-gray-400 text-sm py-6">لا توجد أوسمة بعد — استمر!</p>;
+    return <p className="text-center text-gray-400 text-sm py-6">{t('city.noBadges')}</p>;
   }
 
   return (

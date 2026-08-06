@@ -33,7 +33,7 @@ export default function TaskCard({ task, completed, onComplete, onEdit, onDelete
         <div className="flex items-center gap-2 mt-0.5">
           {category && (
             <span className="text-[10px] px-1.5 py-0.5 rounded-full text-white" style={{ backgroundColor: category.color }}>
-              {category.name}
+              {t(`categories.${category.icon}`)}
             </span>
           )}
           <span className="text-[10px] text-gray-400">{task.estimatedMinutes}m</span>

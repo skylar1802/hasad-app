@@ -60,7 +60,7 @@ export default function TaskForm({ task, onSubmit, onClose }) {
               }`}
               style={form.categoryId === cat.id ? { backgroundColor: cat.color } : {}}
             >
-              {cat.name}
+              {t(`categories.${cat.icon}`)}
             </button>
           ))}
         </div>

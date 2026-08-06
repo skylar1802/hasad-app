@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function ExerciseTimer({ punishment, onComplete }) {
+  const { t } = useTranslation();
   const [remaining, setRemaining] = useState(punishment.durationSeconds);
   const [running, setRunning] = useState(false);
   const intervalRef = useRef(null);
@@ -47,19 +49,19 @@ export default function ExerciseTimer({ punishment, onComplete }) {
       {!running && remaining === punishment.durationSeconds && (
         <button onClick={() => setRunning(true)}
           className="px-8 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm">
-          ابدأ
+          {t('punishments.start')}
         </button>
       )}
 
       {!running && remaining === 0 && (
         <button onClick={onComplete}
           className="px-8 py-3 rounded-xl bg-green-500 hover:bg-green-600 text-white font-bold text-sm">
-          أنجزت!
+          {t('punishments.done')}
         </button>
       )}
 
       {running && (
-        <p className="text-sm text-gray-500 animate-pulse">جاري التنفيذ...</p>
+        <p className="text-sm text-gray-500 animate-pulse">{t('punishments.inProgress')}</p>
       )}
     </div>
   );

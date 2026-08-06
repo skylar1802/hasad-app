@@ -38,12 +38,22 @@
     "completed": "Completed",
     "missed": "You missed {{name}} — penalty ready",
     "done": "Done!",
-    "start": "Start"
+    "start": "Start",
+    "noPending": "No pending penalties",
+    "noCompleted": "No completed penalties",
+    "times": "times",
+    "minutes": "minutes",
+    "inProgress": "In progress..."
   },
   "city": {
     "title": "Your City",
     "castle": "Castle",
-    "badges": "Badges"
+    "badges": "Badges",
+    "stage": "Stage {{n}} of 5",
+    "buildings": "Buildings",
+    "stageLabel": "Stage {{n}}",
+    "noBadges": "No badges yet — keep going!",
+    "comingSoon": "Coming soon..."
   },
   "stats": {
     "title": "Statistics",

@@ -27,7 +27,7 @@ export default function Stats() {
             {stats.categoryRates.map((cat) => (
               <div key={cat.name}>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-medium text-gray-600 dark:text-gray-300">{cat.name}</span>
+                  <span className="text-xs font-medium text-gray-600 dark:text-gray-300">{t(`categories.${cat.icon}`)}</span>
                   <span className="text-xs text-gray-400">{cat.rate}%</span>
                 </div>
                 <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">

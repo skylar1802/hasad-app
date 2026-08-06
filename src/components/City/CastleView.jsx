@@ -1,7 +1,10 @@
 import { useRef, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 
 export default function CastleView({ level = 1, width = 300, height = 220 }) {
+  const { t } = useTranslation();
   const canvasRef = useRef(null);
+  const comingSoonLabel = t('city.comingSoon');
 
   useEffect(() => {
     const c = canvasRef.current?.getContext('2d');
@@ -45,7 +48,7 @@ export default function CastleView({ level = 1, width = 300, height = 220 }) {
       c.fillStyle = s5; c.fillRect(cx - 40, baseY - 50, 80, 35);
       c.strokeStyle = s4; c.lineWidth = 2; c.strokeRect(cx - 40, baseY - 50, 80, 35);
       c.fillStyle = isDark ? '#b0a294' : '#5c4a38';
-      c.font = 'bold 20px Segoe UI'; c.textAlign = 'center'; c.fillText('قريباً...', cx, baseY - 26);
+      c.font = 'bold 20px Segoe UI'; c.textAlign = 'center'; c.fillText(comingSoonLabel, cx, baseY - 26);
     } else if (level === 2) {
       c.fillStyle = s4; c.fillRect(cx - 100, baseY - 30, 200, 30);
       c.fillStyle = s5; c.fillRect(cx - 90, baseY - 45, 180, 18);
@@ -84,7 +87,7 @@ export default function CastleView({ level = 1, width = 300, height = 220 }) {
       drawFlag(cx - 148, baseY - 160, 22, 16);
       drawFlag(cx + 148, baseY - 160, 22, 16);
     }
-  }, [level, width, height]);
+  }, [level, width, height, comingSoonLabel]);
 
   return <canvas ref={canvasRef} style={{ width, height }} className="rounded-xl" />;
 }

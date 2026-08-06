@@ -26,6 +26,7 @@ export async function calculateStats() {
       );
       return {
         name: cat.name,
+        icon: cat.icon,
         color: cat.color,
         rate: Math.round((catCompletions.length / catTasks.length) * 100),
       };

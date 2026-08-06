@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import BottomNav from './components/Layout/BottomNav';
 import Home from './pages/Home';
 import Tasks from './pages/Tasks';
@@ -16,9 +16,10 @@ export default function App() {
   const loadSettings = useSettingsStore((s) => s.loadSettings);
   const theme = useSettingsStore((s) => s.theme);
   const onboardingCompleted = useSettingsStore((s) => s.onboardingCompleted);
+  const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    seedDatabase().then(() => loadSettings());
+    seedDatabase().then(() => loadSettings()).then(() => setHydrated(true));
   }, [loadSettings]);
 
   useEffect(() => {
@@ -31,6 +32,7 @@ export default function App() {
     }
   }, [theme]);
 
+  if (!hydrated) return null;
   if (!onboardingCompleted) return <Onboarding />;
 
   return (

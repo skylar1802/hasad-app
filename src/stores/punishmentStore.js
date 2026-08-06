@@ -36,6 +36,16 @@ export const usePunishmentStore = create((set, get) => ({
       if (todayCompletionTaskIds.has(task.id)) continue;
       if (todayPunishmentTaskIds.has(task.id)) continue;
 
+      // Skip tasks not scheduled for today
+      if (task.recurrence === 'weekly') {
+        const day = new Date().getDay();
+        if (!(task.recurrenceDays || []).includes(day)) continue;
+      }
+      if (task.recurrence === 'monthly') {
+        const date = new Date().getDate();
+        if (!(task.recurrenceDays || []).includes(date)) continue;
+      }
+
       const [h, m] = task.deadline.split(':').map(Number);
       const deadline = new Date();
       deadline.setHours(h, m, 0, 0);
