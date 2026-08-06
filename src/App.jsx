@@ -6,6 +6,8 @@ import Tasks from './pages/Tasks';
 import Punishments from './pages/Punishments';
 import City from './pages/City';
 import Stats from './pages/Stats';
+import Onboarding from './pages/Onboarding';
+import Settings from './pages/Settings';
 import { seedDatabase } from './db/seed';
 import { useSettingsStore } from './stores/settingsStore';
 import './i18n';
@@ -13,6 +15,7 @@ import './i18n';
 export default function App() {
   const loadSettings = useSettingsStore((s) => s.loadSettings);
   const theme = useSettingsStore((s) => s.theme);
+  const onboardingCompleted = useSettingsStore((s) => s.onboardingCompleted);
 
   useEffect(() => {
     seedDatabase().then(() => loadSettings());
@@ -28,6 +31,8 @@ export default function App() {
     }
   }, [theme]);
 
+  if (!onboardingCompleted) return <Onboarding />;
+
   return (
     <BrowserRouter>
       <Routes>
@@ -36,6 +41,7 @@ export default function App() {
         <Route path="/punishments" element={<Punishments />} />
         <Route path="/city" element={<City />} />
         <Route path="/stats" element={<Stats />} />
+        <Route path="/settings" element={<Settings />} />
       </Routes>
       <BottomNav />
     </BrowserRouter>
