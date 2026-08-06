@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { db } from '../db/database';
+import i18n from '../i18n';
 
 export const useSettingsStore = create((set) => ({
   difficulty: 'beginner',
@@ -16,6 +17,8 @@ export const useSettingsStore = create((set) => ({
         theme: settings.theme,
         onboardingCompleted: settings.onboardingCompleted,
       });
+      document.documentElement.dir = settings.language === 'ar' ? 'rtl' : 'ltr';
+      await i18n.changeLanguage(settings.language);
     }
   },
 
@@ -28,6 +31,7 @@ export const useSettingsStore = create((set) => ({
   setLanguage: async (language) => {
     set({ language });
     document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+    await i18n.changeLanguage(language);
     const settings = await db.settings.toCollection().first();
     if (settings) await db.settings.update(settings.id, { language });
   },

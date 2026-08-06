@@ -5,6 +5,15 @@
    user's explicit theme setting, so we opt back into the class strategy. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Tailwind v4 is CSS-first: it does not read theme.extend.fontFamily.sans
+   from tailwind.config.js without an explicit @config directive. Define
+   the same font stack here so the `font-sans` utility (and Preflight's
+   default body font) actually uses it. Keep tailwind.config.js in sync —
+   it still documents intent for anything that does consume it. */
+@theme {
+  --font-sans: 'Segoe UI', Tahoma, sans-serif;
+}
+
 html {
   direction: rtl;
 }
