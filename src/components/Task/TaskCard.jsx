@@ -13,7 +13,7 @@ export default function TaskCard({ task, completed, onComplete, onEdit, onDelete
   const category = categories.find((c) => c.id === task.categoryId);
 
   return (
-    <div className={`flex items-center gap-3 p-3 rounded-xl bg-white dark:bg-gray-900 border-s-4 ${PRIORITY_STYLES[task.priority]} shadow-sm`}>
+    <div className={`flex items-center gap-3 p-3 rounded-xl bg-gray-50 dark:bg-gray-900 border-s-4 ${PRIORITY_STYLES[task.priority]} shadow-sm`}>
       {onComplete && (
         <button
           onClick={() => onComplete(task.id)}

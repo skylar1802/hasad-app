@@ -16,8 +16,15 @@ export const useCityStore = create((set, get) => ({
 
   loadCity: async () => {
     const castle = await db.castle.toCollection().first();
-    const buildings = await db.cityBuildings.toArray();
+    const rawBuildings = await db.cityBuildings.toArray();
+    const categories = await db.categories.toArray();
     const badges = await db.badges.toArray();
+
+    const buildings = rawBuildings.map((b) => {
+      const cat = categories.find((c) => c.id === b.categoryId);
+      return { ...b, buildingType: cat?.buildingType, icon: cat?.icon };
+    });
+
     set({
       castle: castle || { level: 1, progress: 0 },
       buildings,
@@ -33,12 +40,14 @@ export const useCityStore = create((set, get) => ({
 
     if (tasks.length === 0) return;
 
-    const overallRate = Math.round((todayCompletions.length / tasks.length) * 100);
+    const todayRate = Math.round((todayCompletions.length / tasks.length) * 100);
+
     const castle = await db.castle.toCollection().first();
     if (castle) {
-      const newProgress = Math.max(castle.progress, overallRate);
+      const increment = Math.round(todayRate / 10);
+      const newProgress = Math.min(100, castle.progress + increment);
       const newLevel = get().getLevelFromProgress(newProgress);
-      await db.castle.update(castle.id, { progress: newProgress, level: newLevel, overallCompletionRate: overallRate });
+      await db.castle.update(castle.id, { progress: newProgress, level: newLevel, overallCompletionRate: todayRate });
     }
 
     const categories = await db.categories.toArray();
@@ -57,7 +66,8 @@ export const useCityStore = create((set, get) => ({
         building = await db.cityBuildings.where('categoryId').equals(cat.id).first();
       }
 
-      const newProgress = Math.max(building.progress, catRate);
+      const increment = Math.round(catRate / 10);
+      const newProgress = Math.min(100, building.progress + increment);
       const newLevel = get().getLevelFromProgress(newProgress);
       await db.cityBuildings.update(building.id, { progress: newProgress, level: newLevel });
     }

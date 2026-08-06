@@ -7,6 +7,10 @@ const DEFAULT_CATEGORIES = [
   { name: 'عمل', nameEn: 'Work', icon: 'work', color: '#3d8b8b', isDefault: true, buildingType: 'office' },
   { name: 'صحة', nameEn: 'Health', icon: 'health', color: '#c75050', isDefault: true, buildingType: 'hospital' },
   { name: 'قراءة', nameEn: 'Reading', icon: 'reading', color: '#9b6b3d', isDefault: true, buildingType: 'library' },
+  { name: 'تنظيم', nameEn: 'Organization', icon: 'organization', color: '#e0913d', isDefault: true, buildingType: 'office' },
+  { name: 'إبداع', nameEn: 'Creativity', icon: 'creativity', color: '#c456a4', isDefault: true, buildingType: 'library' },
+  { name: 'اجتماعي', nameEn: 'Social', icon: 'social', color: '#4aab7b', isDefault: true, buildingType: 'stadium' },
+  { name: 'مالي', nameEn: 'Finance', icon: 'finance', color: '#6b8e23', isDefault: true, buildingType: 'office' },
 ];
 
 const DEFAULT_SETTINGS = {
@@ -17,9 +21,23 @@ const DEFAULT_SETTINGS = {
 };
 
 export async function seedDatabase() {
-  const categoryCount = await db.categories.count();
-  if (categoryCount === 0) {
-    await db.categories.bulkAdd(DEFAULT_CATEGORIES);
+  const existing = await db.categories.toArray();
+  const seen = new Set();
+  const keepIds = new Map();
+
+  for (const cat of existing) {
+    if (seen.has(cat.icon)) {
+      await db.categories.delete(cat.id);
+    } else {
+      seen.add(cat.icon);
+      keepIds.set(cat.icon, cat.id);
+    }
+  }
+
+  for (const def of DEFAULT_CATEGORIES) {
+    if (!keepIds.has(def.icon)) {
+      await db.categories.add(def);
+    }
   }
 
   const settingsCount = await db.settings.count();

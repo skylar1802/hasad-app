@@ -14,7 +14,7 @@ describe('taskStore', () => {
   it('loads default categories', async () => {
     await useTaskStore.getState().loadCategories();
     const cats = useTaskStore.getState().categories;
-    expect(cats.length).toBe(6);
+    expect(cats.length).toBe(10);
     expect(cats[0].name).toBe('رياضة');
   });
 

@@ -13,7 +13,7 @@ export default function BadgeGrid({ badges }) {
   return (
     <div className="grid grid-cols-3 gap-3">
       {badges.map((b) => (
-        <div key={b.id} className="flex flex-col items-center gap-1 p-3 bg-white dark:bg-gray-900 rounded-xl shadow-sm">
+        <div key={b.id} className="flex flex-col items-center gap-1 p-3 bg-gray-50 dark:bg-gray-900 rounded-xl shadow-sm">
           <span className="text-3xl">{BADGE_ICONS[b.type] || '🏅'}</span>
           <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
             {t(`milestones.${BADGE_LABELS[b.type]}`) || b.name}

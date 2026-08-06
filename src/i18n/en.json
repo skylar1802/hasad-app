@@ -53,7 +53,14 @@
     "buildings": "Buildings",
     "stageLabel": "Stage {{n}}",
     "noBadges": "No badges yet — keep going!",
-    "comingSoon": "Coming soon..."
+    "comingSoon": "Coming soon...",
+    "guideTitle": "How does the city work?",
+    "guideHide": "Hide",
+    "guideShow": "How it works?",
+    "guideCastle": "The castle represents your overall progress — the more tasks you complete, the more it evolves",
+    "guideBuildings": "Each task category has its own building — complete sports tasks to level up the stadium, worship tasks for the mosque",
+    "guideLevels": "Buildings evolve through 5 stages: 25% → stage 2, 50% → stage 3, 75% → stage 4, 100% → stage 5",
+    "guideTip": "Tip: Complete your tasks daily to make your city flourish!"
   },
   "stats": {
     "title": "Statistics",
@@ -129,6 +136,10 @@
     "study": "Study",
     "work": "Work",
     "health": "Health",
-    "reading": "Reading"
+    "reading": "Reading",
+    "organization": "Organization",
+    "creativity": "Creativity",
+    "social": "Social",
+    "finance": "Finance"
   }
 }

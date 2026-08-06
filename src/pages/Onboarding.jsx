@@ -27,7 +27,7 @@ export default function Onboarding() {
   const levels = ['beginner', 'intermediate', 'advanced'];
 
   return (
-    <div className="min-h-screen bg-amber-50 dark:bg-gray-950 flex flex-col items-center justify-center p-6">
+    <div className="min-h-screen bg-amber-50 dark:bg-black flex flex-col items-center justify-center p-6">
       {isSlide && (
         <div className="text-center max-w-sm">
           <div className="text-6xl mb-6">

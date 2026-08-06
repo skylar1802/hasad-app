@@ -15,8 +15,8 @@ export default function CastleView({ level = 1, width = 300, height = 220 }) {
     c.clearRect(0, 0, W, H);
 
     const isDark = document.documentElement.classList.contains('dark');
-    const sky1 = isDark ? '#0e1e2e' : '#6aaed4';
-    const sky2 = isDark ? '#1e3448' : '#c8e4f5';
+    const sky1 = isDark ? '#050a10' : '#6aaed4';
+    const sky2 = isDark ? '#101820' : '#c8e4f5';
     const g1 = isDark ? '#2a4a24' : '#5a9e4e';
     const g2 = isDark ? '#3e6838' : '#94d084';
     const s4 = isDark ? '#887a6c' : '#cec0ae';
