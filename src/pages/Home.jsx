@@ -8,6 +8,7 @@ import { useTodayTasks } from '../hooks/useTodayTasks';
 import { getRandomQuote } from '../utils/quotes';
 import { useStreakStore } from '../stores/streakStore';
 import { getNextMilestone } from '../utils/milestones';
+import { useCityStore } from '../stores/cityStore';
 
 export default function Home() {
   const { t } = useTranslation();
@@ -15,6 +16,7 @@ export default function Home() {
   const [toast, setToast] = useState('');
   const [lastQuote, setLastQuote] = useState('');
   const { streaks, loadStreaks, updateStreak } = useStreakStore();
+  const { updateCityProgress } = useCityStore();
 
   useEffect(() => {
     loadStreaks();
@@ -27,6 +29,7 @@ export default function Home() {
     await completeTask(taskId);
     await updateStreak(taskId);
     await loadStreaks();
+    await updateCityProgress();
     const newDone = doneCount + 1;
     const category = newDone === todayTasks.length ? 'allDone' : 'taskDone';
     const quote = getRandomQuote(category, lastQuote);
