@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageLayout from '../components/Layout/PageLayout';
 import TaskCard from '../components/Task/TaskCard';
@@ -6,15 +6,27 @@ import ProgressBar from '../components/Common/ProgressBar';
 import Toast from '../components/Common/Toast';
 import { useTodayTasks } from '../hooks/useTodayTasks';
 import { getRandomQuote } from '../utils/quotes';
+import { useStreakStore } from '../stores/streakStore';
+import { getNextMilestone } from '../utils/milestones';
 
 export default function Home() {
   const { t } = useTranslation();
   const { todayTasks, completedIds, completeTask, doneCount, timeAlert } = useTodayTasks();
   const [toast, setToast] = useState('');
   const [lastQuote, setLastQuote] = useState('');
+  const { streaks, loadStreaks, updateStreak } = useStreakStore();
+
+  useEffect(() => {
+    loadStreaks();
+  }, [loadStreaks]);
+
+  const bestStreak = streaks.reduce((best, s) => (s.currentDays > (best?.currentDays || 0) ? s : best), null);
+  const nextMilestone = bestStreak ? getNextMilestone(bestStreak.currentDays) : null;
 
   const handleComplete = async (taskId) => {
     await completeTask(taskId);
+    await updateStreak(taskId);
+    await loadStreaks();
     const newDone = doneCount + 1;
     const category = newDone === todayTasks.length ? 'allDone' : 'taskDone';
     const quote = getRandomQuote(category, lastQuote);
@@ -33,6 +45,12 @@ export default function Home() {
         </div>
         <ProgressBar value={doneCount} max={todayTasks.length} />
       </div>
+
+      {nextMilestone && (
+        <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/15 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-700 dark:text-amber-300 text-center font-medium">
+          {t('home.nextMilestone', { days: nextMilestone.remaining, milestone: t(`milestones.${nextMilestone.key}`) })}
+        </div>
+      )}
 
       {timeAlert?.overloaded && (
         <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-xs text-red-700 dark:text-red-300">
