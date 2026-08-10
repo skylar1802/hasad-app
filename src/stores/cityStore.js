@@ -44,10 +44,19 @@ export const useCityStore = create((set, get) => ({
 
     const castle = await db.castle.toCollection().first();
     if (castle) {
-      const increment = Math.round(todayRate / 10);
-      const newProgress = Math.min(100, castle.progress + increment);
-      const newLevel = get().getLevelFromProgress(newProgress);
-      await db.castle.update(castle.id, { progress: newProgress, level: newLevel, overallCompletionRate: todayRate });
+      if (castle.lastProgressDate !== today) {
+        const increment = Math.round(todayRate / 20);
+        const newProgress = Math.min(100, castle.progress + increment);
+        const newLevel = get().getLevelFromProgress(newProgress);
+        await db.castle.update(castle.id, {
+          progress: newProgress,
+          level: newLevel,
+          overallCompletionRate: todayRate,
+          lastProgressDate: today,
+        });
+      } else {
+        await db.castle.update(castle.id, { overallCompletionRate: todayRate });
+      }
     }
 
     const categories = await db.categories.toArray();
@@ -66,10 +75,16 @@ export const useCityStore = create((set, get) => ({
         building = await db.cityBuildings.where('categoryId').equals(cat.id).first();
       }
 
-      const increment = Math.round(catRate / 10);
-      const newProgress = Math.min(100, building.progress + increment);
-      const newLevel = get().getLevelFromProgress(newProgress);
-      await db.cityBuildings.update(building.id, { progress: newProgress, level: newLevel });
+      if (building.lastProgressDate !== today) {
+        const increment = Math.round(catRate / 20);
+        const newProgress = Math.min(100, building.progress + increment);
+        const newLevel = get().getLevelFromProgress(newProgress);
+        await db.cityBuildings.update(building.id, {
+          progress: newProgress,
+          level: newLevel,
+          lastProgressDate: today,
+        });
+      }
     }
 
     await get().loadCity();

@@ -5,20 +5,26 @@ export default function ExerciseTimer({ punishment, onComplete }) {
   const { t } = useTranslation();
   const [remaining, setRemaining] = useState(punishment.durationSeconds);
   const [running, setRunning] = useState(false);
+  const startTimeRef = useRef(null);
   const intervalRef = useRef(null);
 
   useEffect(() => {
     if (!running) return;
-    intervalRef.current = setInterval(() => {
-      setRemaining((r) => {
-        if (r <= 1) {
-          clearInterval(intervalRef.current);
-          setRunning(false);
-          return 0;
-        }
-        return r - 1;
-      });
-    }, 1000);
+
+    startTimeRef.current = Date.now();
+    const startRemaining = remaining;
+
+    const tick = () => {
+      const elapsed = Math.floor((Date.now() - startTimeRef.current) / 1000);
+      const newRemaining = Math.max(0, startRemaining - elapsed);
+      setRemaining(newRemaining);
+      if (newRemaining <= 0) {
+        clearInterval(intervalRef.current);
+        setRunning(false);
+      }
+    };
+
+    intervalRef.current = setInterval(tick, 500);
     return () => clearInterval(intervalRef.current);
   }, [running]);
 
