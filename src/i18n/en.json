@@ -2,23 +2,25 @@
   "app": { "name": "Hasad" },
   "nav": {
     "home": "Home",
-    "tasks": "Tasks",
-    "punishments": "Penalties",
-    "city": "City",
-    "stats": "Stats"
+    "habits": "Habits",
+    "fitness": "Fitness",
+    "journey": "Journey",
+    "dashboard": "Stats"
   },
   "home": {
-    "today": "Today's Tasks",
+    "today": "Today's Habits",
     "progress": "{{done}} of {{total}}",
     "nextMilestone": "{{days}} days to {{milestone}}",
-    "timeAlert": "Tasks need {{needed}}h but you have {{available}}h — adjust your plan",
-    "allDone": "All tasks done for today!"
+    "noHabits": "No habits today — add yours from the Habits tab",
+    "battleReady": "Today's battle is ready! Tap to fight",
+    "battleDone": "Today's battle done — come back tomorrow",
+    "battleLocked": "Complete {{count}} more habits to unlock today's battle (80%)"
   },
-  "tasks": {
-    "add": "Add Task",
+  "habits": {
+    "add": "Add Habit",
     "edit": "Edit",
     "delete": "Delete",
-    "name": "Task name",
+    "name": "Habit name",
     "category": "Category",
     "recurrence": "Recurrence",
     "daily": "Daily",
@@ -28,48 +30,171 @@
     "urgent": "Urgent",
     "important": "Important",
     "flexible": "Flexible",
-    "estimatedTime": "Estimated time",
-    "deadline": "Deadline",
-    "habitAcquired": "Habit acquired"
+    "empty": "Add your first habit to start your journey",
+    "weekday0": "Sun",
+    "weekday1": "Mon",
+    "weekday2": "Tue",
+    "weekday3": "Wed",
+    "weekday4": "Thu",
+    "weekday5": "Fri",
+    "weekday6": "Sat"
   },
-  "punishments": {
-    "title": "Penalties",
-    "pending": "Pending",
-    "completed": "Completed",
-    "missed": "You missed {{name}} — penalty ready",
-    "done": "Done!",
+  "heatmap": {
+    "title": "Progress Map",
+    "tooltip": "{{completed}}/{{scheduled}} habits",
+    "less": "Less",
+    "more": "More"
+  },
+  "fitness": {
+    "sections": {
+      "workout": "Workouts",
+      "water": "Water",
+      "meals": "Meals"
+    },
+    "chooseExercise": "Choose an exercise",
+    "exercise": "Exercise",
+    "addCustom": "Custom exercise",
+    "exerciseName": "Exercise name",
+    "weighted": "Weighted",
+    "bodyweight": "Bodyweight",
+    "save": "Save",
+    "reps": "Reps",
+    "kg": "kg",
+    "seconds": "Seconds",
+    "set": "Set",
+    "finishWorkout": "Finish workout ({{count}} sets)",
+    "personalRecords": "Personal Records",
+    "newPR": "{{count}} new PR!",
     "start": "Start",
-    "noPending": "No pending penalties",
-    "noCompleted": "No completed penalties",
-    "times": "times",
-    "minutes": "minutes",
-    "inProgress": "In progress..."
+    "done": "Done!",
+    "inProgress": "In progress...",
+    "groups": {
+      "all": "All",
+      "chest": "Chest",
+      "back": "Back",
+      "legs": "Legs",
+      "shoulders": "Shoulders",
+      "arms": "Arms",
+      "core": "Core",
+      "cardio": "Cardio"
+    }
   },
-  "city": {
-    "title": "Your City",
-    "castle": "Castle",
-    "badges": "Badges",
-    "stage": "Stage {{n}} of 5",
-    "buildings": "Buildings",
-    "stageLabel": "Stage {{n}}",
-    "noBadges": "No badges yet — keep going!",
-    "comingSoon": "Coming soon...",
-    "guideTitle": "How does the city work?",
-    "guideHide": "Hide",
-    "guideShow": "How it works?",
-    "guideCastle": "The castle represents your overall progress — the more tasks you complete, the more it evolves",
-    "guideBuildings": "Each task category has its own building — complete sports tasks to level up the stadium, worship tasks for the mosque",
-    "guideLevels": "Buildings evolve through 5 stages: 25% → stage 2, 50% → stage 3, 75% → stage 4, 100% → stage 5",
-    "guideTip": "Tip: Complete your tasks daily to make your city flourish!"
+  "nutrition": {
+    "water": "Water",
+    "goalReached": "Well done! Daily water goal reached 💧",
+    "mealName": "Meal name",
+    "addMeal": "Log meal",
+    "noMeals": "No meals logged today",
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "snack": "Snack",
+    "healthy": "Healthy",
+    "normal": "Normal",
+    "unhealthy": "Unhealthy"
   },
-  "stats": {
-    "title": "Statistics",
-    "completionRate": "Completion Rate",
-    "streak": "Streak",
-    "currentStreak": "Current",
-    "longestStreak": "Longest",
-    "strengths": "Strengths",
-    "weaknesses": "Weaknesses"
+  "xp": {
+    "level": "Level {{level}}",
+    "levelUpTitle": "Level Up!",
+    "levelUp": "You reached level {{level}}!",
+    "levelUpDesc": "Your hero grew stronger — more HP, attack, and defense in battle",
+    "continue": "Continue"
+  },
+  "game": {
+    "ui": {
+      "hero": "Hero",
+      "stage": "Stage {{stage}}",
+      "hp": "HP",
+      "atk": "ATK",
+      "def": "DEF",
+      "battle": "Battle",
+      "startBattle": "Start today's battle",
+      "lockedHint": "Complete {{needed}} habits to unlock the battle ({{done}} now)",
+      "map": "Map",
+      "equipment": "Equipment",
+      "noItems": "No equipment yet — defeat monsters to earn loot",
+      "equip": "Equip",
+      "equipped": "Equipped",
+      "equipNow": "Equip now",
+      "later": "Later",
+      "attack": "Attack",
+      "defend": "Defend",
+      "skill": "Harvest Strike",
+      "skillCooldown": "In {{turns}} turns",
+      "lootTitle": "Loot!",
+      "backToJourney": "Back to journey"
+    },
+    "chapters": {
+      "c1": "Chapter 1: The Barren Desert",
+      "c2": "Chapter 2: The Poisoned Oasis",
+      "c3": "Chapter 3: The Echo Mountains",
+      "c4": "Chapter 4: The Abandoned Castle",
+      "c5": "Chapter 5: Palace of the Season-Eater",
+      "endless": "The New Season — Endless Mode"
+    },
+    "enemies": {
+      "sandScorpion": "Sand Scorpion",
+      "duneWraith": "Dune Wraith",
+      "thornJackal": "Thorn Jackal",
+      "venomToad": "Venom Toad",
+      "corruptedPalm": "Corrupted Palm",
+      "mireSerpent": "Mire Serpent",
+      "stoneGolem": "Stone Golem",
+      "echoHarpy": "Echo Harpy",
+      "cliffProwler": "Cliff Prowler",
+      "shadowKnight": "Shadow Knight",
+      "hollowArcher": "Hollow Archer",
+      "cursedSentinel": "Cursed Sentinel",
+      "eliteShade": "Elite Shade",
+      "voidReaper": "Void Reaper",
+      "seasonSpawn": "Season Spawn"
+    },
+    "bosses": {
+      "duneGuardian": "The Dune Guardian",
+      "oasisViper": "The Oasis Viper",
+      "rockColossus": "The Rock Colossus",
+      "shadowLord": "The Shadow Lord",
+      "seasonEater": "The Season-Eater"
+    },
+    "items": {
+      "weapon": "Sword",
+      "armor": "Armor",
+      "helmet": "Helmet",
+      "amulet": "Amulet",
+      "rarities": {
+        "common": "Common",
+        "rare": "Rare",
+        "epic": "Epic",
+        "legendary": "Legendary"
+      }
+    },
+    "battle": {
+      "playerAttack": "You strike! −{{dmg}}",
+      "playerSkill": "🌾 Harvest Strike! −{{dmg}}",
+      "playerDefend": "You raise your shield and recover {{heal}} HP",
+      "enemyAttack": "{{name}} attacks! −{{dmg}}",
+      "enemyHeavy": "{{name}} lands a crushing blow! −{{dmg}}",
+      "enemyTelegraph": "{{name}} is gathering power...",
+      "enemyDefend": "{{name}} braces",
+      "telegraph": "Heavy attack incoming!",
+      "crit": "💥 Critical hit!"
+    },
+    "story": {
+      "intro": "The Season-Eater stole the Golden Harvest Seed and the land withered. Every day you honor your habits, your hero grows stronger and one step closer to reclaiming it.",
+      "weakened": "Yesterday's neglect weighs on your armor... you enter the battle weakened",
+      "victory": "Victory! The land blooms a little more",
+      "defeat": "Defeated... but tomorrow brings a new battle. Keep your habits and return stronger",
+      "finale": "🌾 You reclaimed the Golden Harvest Seed! The land returns to life — but the journey continues"
+    }
+  },
+  "dashboard": {
+    "level": "Level",
+    "bestStreak": "Best Streak",
+    "stage": "Stage",
+    "weeklyXp": "Weekly XP",
+    "completionRate": "Completion Rate (30 days)",
+    "waterTrend": "Water (14 days)",
+    "workoutVolume": "Weekly Workout Volume (kg)"
   },
   "milestones": {
     "spark": "Spark",
@@ -79,32 +204,31 @@
   },
   "settings": {
     "title": "Settings",
-    "level": "Level",
-    "beginner": "Beginner",
-    "intermediate": "Intermediate",
-    "advanced": "Advanced",
     "language": "Language",
     "theme": "Theme",
     "light": "Light",
     "dark": "Dark",
     "system": "System",
+    "waterGoal": "Daily water goal (cups)",
     "reset": "Reset Data"
   },
   "onboarding": {
     "welcome": "Welcome to Hasad",
-    "welcomeDesc": "Organize your tasks and build positive habits",
-    "addTasks": "Add Your Tasks",
-    "addTasksDesc": "Set your daily, weekly, and monthly tasks",
-    "punishmentsIntro": "Beneficial Penalties",
-    "punishmentsDesc": "Miss a task — your penalty benefits you physically and mentally",
-    "cityIntro": "Build Your City",
-    "cityDesc": "Your achievements build a virtual castle and city",
-    "start": "Start Now",
-    "next": "Next",
-    "selectLevel": "Choose your level"
+    "welcomeDesc": "Plant your habits, harvest your strength — a habit & fitness app that plays like a game",
+    "habitsIntro": "Your Daily Habits",
+    "habitsIntroDesc": "Complete habits to earn XP, level up, and keep your streaks alive",
+    "fitnessIntro": "Your Fitness",
+    "fitnessIntroDesc": "Log workouts, weights, and personal records, and track water and meals",
+    "journeyIntro": "The Hero's Journey",
+    "journeyIntroDesc": "Complete 80% of your habits daily to unlock a battle and reclaim the Golden Harvest Seed from the Season-Eater",
+    "heroName": "Name your hero",
+    "heroNameDesc": "This hero grows with the strength of your habits — every real achievement makes them stronger",
+    "defaultHeroName": "Harvest Hero",
+    "start": "Begin the Journey",
+    "next": "Next"
   },
   "quotes": {
-    "taskDone": [
+    "habitDone": [
       "Well done! Every step gets you closer",
       "Excellent! Keep going",
       "Great work! You're closer than you think",
@@ -115,7 +239,7 @@
       "Perfect day! Proud of you",
       "Everything done — you deserve rest",
       "Full day with no delays — this is consistency",
-      "100% today — your city is flourishing"
+      "100% today — your hero is at full strength"
     ],
     "duas": [
       "May Allah bless your time and work",
@@ -123,11 +247,6 @@
       "Whoever strives will find, whoever plants will harvest",
       "Say: My Lord, increase me in knowledge",
       "Indeed, Allah does not waste the reward of those who do good"
-    ],
-    "punishmentDone": [
-      "The penalty is an opportunity — you benefited physically and mentally",
-      "You turned a setback into a gain — that's the spirit",
-      "Penalty done! Come back stronger"
     ]
   },
   "categories": {
@@ -141,5 +260,37 @@
     "creativity": "Creativity",
     "social": "Social",
     "finance": "Finance"
+  },
+  "exercises": {
+    "squats": "Squats",
+    "pushups": "Push-ups",
+    "plank": "Plank",
+    "lunges": "Lunges",
+    "jumpingJacks": "Jumping Jacks",
+    "burpees": "Burpees",
+    "mountainClimbers": "Mountain Climbers",
+    "highKnees": "High Knees",
+    "wallSit": "Wall Sit",
+    "situps": "Sit-ups",
+    "crunches": "Crunches",
+    "superman": "Superman",
+    "jogInPlace": "Jog in Place",
+    "jumpRope": "Jump Rope",
+    "stretching": "Stretching",
+    "pullups": "Pull-ups",
+    "benchPress": "Bench Press",
+    "inclineBench": "Incline Bench",
+    "barbellSquat": "Barbell Squat",
+    "frontSquat": "Front Squat",
+    "deadlift": "Deadlift",
+    "romanianDeadlift": "Romanian Deadlift",
+    "overheadPress": "Overhead Press",
+    "barbellRow": "Barbell Row",
+    "latPulldown": "Lat Pulldown",
+    "dumbbellCurl": "Dumbbell Curl",
+    "tricepsPushdown": "Triceps Pushdown",
+    "legPress": "Leg Press",
+    "lateralRaise": "Lateral Raise",
+    "hipThrust": "Hip Thrust"
   }
 }

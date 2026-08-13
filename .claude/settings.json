@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s \"http://localhost:5173/src/pages/Onboarding.jsx\")",
+      "Bash(curl -s \"http://localhost:5173/\")",
+      "Read(//tmp/**)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s \"http://localhost:5178/src/pages/Onboarding.jsx\")",
+      "Bash(curl -s \"http://localhost:5178/src/pages/Settings.jsx\")",
+      "Bash(curl -s \"http://localhost:5178/src/App.jsx\")",
+      "Bash(powershell -Command \"Stop-Process -Id 19216 -Force\")",
+      "Bash(grep -rl \"PageLayout\\\\|render\\(<App\\\\|from '\\\\.\\\\./\\\\.\\\\./pages\\\\|from '\\\\.\\\\./pages\" src --include=\"*.test.js\" --include=\"*.test.jsx\")",
+      "Bash(bash \"C:\\\\Users\\\\HP\\\\.claude\\\\plugins\\\\cache\\\\superpowers-marketplace\\\\superpowers\\\\6.2.0\\\\skills\\\\subagent-driven-development\\\\scripts\\\\review-package\" \"docs/superpowers/plans/2026-08-05-hasad-app.md\" 2178c38 HEAD)",
+      "Bash(bash \"C:\\\\Users\\\\HP\\\\.claude\\\\plugins\\\\cache\\\\superpowers-marketplace\\\\superpowers\\\\6.2.0\\\\skills\\\\subagent-driven-development\\\\scripts\\\\task-brief\" \"docs/superpowers/plans/2026-08-05-hasad-app.md\" 10)",
+      "Bash(node -e \"const p = require\\('./package.json'\\); console.log\\(JSON.stringify\\({deps: p.dependencies, devDeps: p.devDependencies}, null, 2\\)\\)\")",
+      "Bash(node \"C:\\\\Users\\\\HP\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-HP-Documents-My-2nd-app\\\\a8e8ff65-ceb1-4083-8559-7ac30bddb759\\\\scratchpad\\\\generate-icons.js\" public/icons/icon-192.png public/icons/icon-512.png)",
+      "Bash(npm run *)",
+      "Bash(echo \"started with pid $!\")",
+      "Bash(curl -s --retry 10 --retry-connrefused --retry-delay 1 -D - -o /dev/null http://localhost:4173/manifest.webmanifest)",
+      "Bash(curl -s -D - -o /dev/null http://localhost:4173/sw.js)",
+      "Bash(curl -s http://localhost:4173/)",
+      "Bash(curl -s -o /dev/null -w \"still-alive: %{http_code}\\\\n\" http://localhost:4173/)",
+      "PowerShell(npx vitest run src/utils/__tests__/dateUtils.test.js src/db/__tests__/migration.test.js src/db/__tests__/database.test.js)",
+      "PowerShell(npx vitest run --pool=threads src/utils/__tests__/dateUtils.test.js src/db/__tests__/database.test.js src/db/__tests__/migration.test.js)"
+    ]
+  }
+}

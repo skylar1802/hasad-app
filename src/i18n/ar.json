@@ -2,23 +2,25 @@
   "app": { "name": "حصاد" },
   "nav": {
     "home": "الرئيسية",
-    "tasks": "المهام",
-    "punishments": "العقوبات",
-    "city": "المدينة",
-    "stats": "الإحصائيات"
+    "habits": "العادات",
+    "fitness": "اللياقة",
+    "journey": "الرحلة",
+    "dashboard": "الإحصائيات"
   },
   "home": {
-    "today": "مهام اليوم",
+    "today": "عادات اليوم",
     "progress": "{{done}} من {{total}}",
     "nextMilestone": "باقي {{days}} أيام على {{milestone}}",
-    "timeAlert": "عندك مهام تحتاج {{needed}} ساعات ووقتك {{available}} — عدّل خطتك",
-    "allDone": "أنجزت كل مهام اليوم!"
+    "noHabits": "لا توجد عادات اليوم — أضف عاداتك من تبويب العادات",
+    "battleReady": "معركة اليوم جاهزة! اضغط للقتال",
+    "battleDone": "أنجزت معركة اليوم — عد غداً",
+    "battleLocked": "أكمل {{count}} عادات أخرى لفتح معركة اليوم (٨٠٪)"
   },
-  "tasks": {
-    "add": "إضافة مهمة",
+  "habits": {
+    "add": "إضافة عادة",
     "edit": "تعديل",
     "delete": "حذف",
-    "name": "اسم المهمة",
+    "name": "اسم العادة",
     "category": "الفئة",
     "recurrence": "التكرار",
     "daily": "يومي",
@@ -28,48 +30,171 @@
     "urgent": "ضروري",
     "important": "مهم",
     "flexible": "يقدر ينتظر",
-    "estimatedTime": "الوقت التقديري",
-    "deadline": "الموعد النهائي",
-    "habitAcquired": "عادة مكتسبة"
+    "empty": "أضف أول عادة لتبدأ رحلتك",
+    "weekday0": "أحد",
+    "weekday1": "إثن",
+    "weekday2": "ثلا",
+    "weekday3": "أرب",
+    "weekday4": "خمي",
+    "weekday5": "جمع",
+    "weekday6": "سبت"
   },
-  "punishments": {
-    "title": "العقوبات",
-    "pending": "معلّقة",
-    "completed": "مكتملة",
-    "missed": "فاتتك مهمة {{name}} — عقوبتك جاهزة",
-    "done": "أنجزت!",
+  "heatmap": {
+    "title": "خريطة الإنجاز",
+    "tooltip": "{{completed}}/{{scheduled}} عادات",
+    "less": "أقل",
+    "more": "أكثر"
+  },
+  "fitness": {
+    "sections": {
+      "workout": "تمارين",
+      "water": "ماء",
+      "meals": "وجبات"
+    },
+    "chooseExercise": "اختر تمريناً",
+    "exercise": "التمرين",
+    "addCustom": "تمرين مخصص",
+    "exerciseName": "اسم التمرين",
+    "weighted": "بأوزان",
+    "bodyweight": "وزن الجسم",
+    "save": "حفظ",
+    "reps": "تكرارات",
+    "kg": "كجم",
+    "seconds": "ثواني",
+    "set": "مجموعة",
+    "finishWorkout": "إنهاء التمرين ({{count}} مجموعات)",
+    "personalRecords": "الأرقام القياسية",
+    "newPR": "{{count}} رقم قياسي جديد!",
     "start": "ابدأ",
-    "noPending": "لا توجد عقوبات معلّقة",
-    "noCompleted": "لا توجد عقوبات مكتملة",
-    "times": "مرة",
-    "minutes": "دقيقة",
-    "inProgress": "جاري التنفيذ..."
+    "done": "أنجزت!",
+    "inProgress": "جاري التنفيذ...",
+    "groups": {
+      "all": "الكل",
+      "chest": "صدر",
+      "back": "ظهر",
+      "legs": "أرجل",
+      "shoulders": "أكتاف",
+      "arms": "ذراعان",
+      "core": "بطن",
+      "cardio": "كارديو"
+    }
   },
-  "city": {
-    "title": "مدينتك",
-    "castle": "القلعة",
-    "badges": "الأوسمة",
-    "stage": "المرحلة {{n}} من 5",
-    "buildings": "المباني",
-    "stageLabel": "المرحلة {{n}}",
-    "noBadges": "لا توجد أوسمة بعد — استمر!",
-    "comingSoon": "قريباً...",
-    "guideTitle": "كيف تعمل المدينة؟",
-    "guideHide": "إخفاء",
-    "guideShow": "كيف تعمل؟",
-    "guideCastle": "القلعة تمثّل تقدمك الإجمالي — كل ما أنجزت مهام أكثر، تطوّرت قلعتك",
-    "guideBuildings": "كل فئة مهام لها مبنى خاص — أنجز مهام الرياضة يتطور الملعب، ومهام العبادات يتطور المسجد",
-    "guideLevels": "المباني تتطور عبر 5 مراحل: 25% → مرحلة 2، 50% → مرحلة 3، 75% → مرحلة 4، 100% → مرحلة 5",
-    "guideTip": "نصيحة: أنجز مهامك يومياً عشان مدينتك تزدهر!"
+  "nutrition": {
+    "water": "الماء",
+    "goalReached": "أحسنت! حققت هدف الماء اليومي 💧",
+    "mealName": "اسم الوجبة",
+    "addMeal": "تسجيل الوجبة",
+    "noMeals": "لم تسجل وجبات اليوم",
+    "breakfast": "فطور",
+    "lunch": "غداء",
+    "dinner": "عشاء",
+    "snack": "سناك",
+    "healthy": "صحي",
+    "normal": "عادي",
+    "unhealthy": "غير صحي"
   },
-  "stats": {
-    "title": "الإحصائيات",
-    "completionRate": "نسبة الإنجاز",
-    "streak": "سلسلة الإنجاز",
-    "currentStreak": "الحالية",
-    "longestStreak": "الأطول",
-    "strengths": "نقاط القوة",
-    "weaknesses": "نقاط الضعف"
+  "xp": {
+    "level": "المستوى {{level}}",
+    "levelUpTitle": "ترقية!",
+    "levelUp": "وصلت للمستوى {{level}}!",
+    "levelUpDesc": "بطلك أصبح أقوى — حياة وهجوم ودفاع أعلى في المعارك",
+    "continue": "متابعة"
+  },
+  "game": {
+    "ui": {
+      "hero": "البطل",
+      "stage": "المرحلة {{stage}}",
+      "hp": "حياة",
+      "atk": "هجوم",
+      "def": "دفاع",
+      "battle": "المعركة",
+      "startBattle": "ابدأ معركة اليوم",
+      "lockedHint": "أكمل {{needed}} عادات لفتح المعركة ({{done}} حالياً)",
+      "map": "الخريطة",
+      "equipment": "العتاد",
+      "noItems": "لا عتاد بعد — اهزم الوحوش لتحصل على الغنائم",
+      "equip": "تجهيز",
+      "equipped": "مُجهَّز",
+      "equipNow": "جهّزه الآن",
+      "later": "لاحقاً",
+      "attack": "هجوم",
+      "defend": "دفاع",
+      "skill": "ضربة الحصاد",
+      "skillCooldown": "بعد {{turns}} أدوار",
+      "lootTitle": "غنيمة!",
+      "backToJourney": "العودة للرحلة"
+    },
+    "chapters": {
+      "c1": "الفصل ١: الصحراء القاحلة",
+      "c2": "الفصل ٢: الواحة المسمومة",
+      "c3": "الفصل ٣: جبال الصدى",
+      "c4": "الفصل ٤: القلعة المهجورة",
+      "c5": "الفصل ٥: قصر آكل المواسم",
+      "endless": "الموسم الجديد — طور لانهائي"
+    },
+    "enemies": {
+      "sandScorpion": "عقرب الرمال",
+      "duneWraith": "شبح الكثبان",
+      "thornJackal": "ابن آوى الشوكي",
+      "venomToad": "علجوم السم",
+      "corruptedPalm": "النخلة الفاسدة",
+      "mireSerpent": "أفعى المستنقع",
+      "stoneGolem": "غولم الصخر",
+      "echoHarpy": "هاربيا الصدى",
+      "cliffProwler": "متسلل الجرف",
+      "shadowKnight": "فارس الظل",
+      "hollowArcher": "الرامي الأجوف",
+      "cursedSentinel": "الحارس الملعون",
+      "eliteShade": "ظل النخبة",
+      "voidReaper": "حاصد العدم",
+      "seasonSpawn": "سليل المواسم"
+    },
+    "bosses": {
+      "duneGuardian": "حارس الكثبان",
+      "oasisViper": "أفعى الواحة",
+      "rockColossus": "عملاق الصخر",
+      "shadowLord": "سيد الظلال",
+      "seasonEater": "آكل المواسم"
+    },
+    "items": {
+      "weapon": "سيف",
+      "armor": "درع",
+      "helmet": "خوذة",
+      "amulet": "تعويذة",
+      "rarities": {
+        "common": "عادي",
+        "rare": "نادر",
+        "epic": "ملحمي",
+        "legendary": "أسطوري"
+      }
+    },
+    "battle": {
+      "playerAttack": "وجّهت ضربة! −{{dmg}}",
+      "playerSkill": "🌾 ضربة الحصاد! −{{dmg}}",
+      "playerDefend": "ترفع درعك وتستعيد {{heal}} حياة",
+      "enemyAttack": "{{name}} يهاجمك! −{{dmg}}",
+      "enemyHeavy": "{{name}} يسدد ضربة ساحقة! −{{dmg}}",
+      "enemyTelegraph": "{{name}} يستجمع قوته...",
+      "enemyDefend": "{{name}} يتحصّن",
+      "telegraph": "هجوم قوي قادم!",
+      "crit": "💥 ضربة حرجة!"
+    },
+    "story": {
+      "intro": "سرق آكل المواسم بذرة الحصاد الذهبية فذبلت الأرض. كل يوم تلتزم فيه بعاداتك، يقوى بطلك ويقترب خطوة من استعادتها.",
+      "weakened": "أثقلت خطايا الأمس درعك... تدخل المعركة موهوناً",
+      "victory": "انتصرت! الأرض تزهر من جديد قليلاً",
+      "defeat": "هُزمت... لكن غداً معركة جديدة. حافظ على عاداتك وعد أقوى",
+      "finale": "🌾 استعدت بذرة الحصاد الذهبية! الأرض تعود للحياة — لكن الرحلة لا تنتهي"
+    }
+  },
+  "dashboard": {
+    "level": "المستوى",
+    "bestStreak": "أطول سلسلة",
+    "stage": "المرحلة",
+    "weeklyXp": "نقاط الخبرة أسبوعياً",
+    "completionRate": "نسبة الإنجاز (٣٠ يوماً)",
+    "waterTrend": "الماء (١٤ يوماً)",
+    "workoutVolume": "حجم التمرين أسبوعياً (كجم)"
   },
   "milestones": {
     "spark": "الشرارة",
@@ -79,32 +204,31 @@
   },
   "settings": {
     "title": "الإعدادات",
-    "level": "المستوى",
-    "beginner": "مبتدئ",
-    "intermediate": "متوسط",
-    "advanced": "متقدم",
     "language": "اللغة",
     "theme": "المظهر",
     "light": "فاتح",
     "dark": "مظلم",
     "system": "تلقائي",
+    "waterGoal": "هدف الماء اليومي (أكواب)",
     "reset": "إعادة ضبط البيانات"
   },
   "onboarding": {
     "welcome": "مرحباً بك في حصاد",
-    "welcomeDesc": "نظّم مهامك وابنِ عاداتك الإيجابية",
-    "addTasks": "أضف مهامك",
-    "addTasksDesc": "حدد مهامك اليومية والأسبوعية والشهرية",
-    "punishmentsIntro": "العقوبات المفيدة",
-    "punishmentsDesc": "لو فاتتك مهمة — عقوبتك تفيدك جسدياً وذهنياً",
-    "cityIntro": "ابنِ مدينتك",
-    "cityDesc": "إنجازاتك تبني قلعة ومدينة افتراضية",
-    "start": "ابدأ الآن",
-    "next": "التالي",
-    "selectLevel": "اختر مستواك"
+    "welcomeDesc": "ازرع عاداتك، واحصد قوتك — تطبيق عادات ولياقة على شكل لعبة",
+    "habitsIntro": "عاداتك اليومية",
+    "habitsIntroDesc": "أكمل عاداتك لتكسب نقاط خبرة وترفع مستواك وتحافظ على سلاسل الإنجاز",
+    "fitnessIntro": "لياقتك",
+    "fitnessIntroDesc": "سجّل تمارينك وأوزانك وأرقامك القياسية، وتتبع الماء والوجبات",
+    "journeyIntro": "رحلة البطل",
+    "journeyIntroDesc": "أكمل ٨٠٪ من عاداتك يومياً لتفتح معركة، واسترجع بذرة الحصاد الذهبية من آكل المواسم",
+    "heroName": "سمِّ بطلك",
+    "heroNameDesc": "هذا البطل ينمو بقوة عاداتك — كل إنجاز حقيقي يجعله أقوى",
+    "defaultHeroName": "بطل الحصاد",
+    "start": "ابدأ الرحلة",
+    "next": "التالي"
   },
   "quotes": {
-    "taskDone": [
+    "habitDone": [
       "أحسنت! كل خطوة تقرّبك من هدفك",
       "ممتاز! استمر على هذا النهج",
       "عمل رائع! أنت أقرب مما تتخيّل",
@@ -115,7 +239,7 @@
       "يوم مثالي! فخور فيك",
       "أنجزت كل شيء — تستاهل الراحة",
       "يوم كامل بدون تأجيل — هذا هو الثبات",
-      "100% إنجاز اليوم — مدينتك تزدهر"
+      "100% إنجاز اليوم — بطلك في أوج قوته"
     ],
     "duas": [
       "بارك الله في وقتك وعملك",
@@ -123,11 +247,6 @@
       "مَن جدّ وجد، ومن زرع حصد",
       "وقل ربّ زدني علماً",
       "إن الله لا يضيع أجر من أحسن عملاً"
-    ],
-    "punishmentDone": [
-      "العقوبة فرصة — استفدت منها جسدياً وذهنياً",
-      "حتى التقصير حوّلته لمكسب — هذه هي الروح",
-      "أنجزت العقوبة! الآن ارجع أقوى"
     ]
   },
   "categories": {
@@ -141,5 +260,37 @@
     "creativity": "إبداع",
     "social": "اجتماعي",
     "finance": "مالي"
+  },
+  "exercises": {
+    "squats": "سكوات",
+    "pushups": "ضغط",
+    "plank": "بلانك",
+    "lunges": "لانجز",
+    "jumpingJacks": "قفز فتح وضم",
+    "burpees": "بيربي",
+    "mountainClimbers": "متسلق الجبال",
+    "highKnees": "ركبة عالية",
+    "wallSit": "جلسة الحائط",
+    "situps": "بطن كامل",
+    "crunches": "كرنش",
+    "superman": "سوبرمان",
+    "jogInPlace": "جري في المكان",
+    "jumpRope": "قفز الحبل",
+    "stretching": "تمدّد",
+    "pullups": "عقلة",
+    "benchPress": "بنش برس",
+    "inclineBench": "بنش مائل",
+    "barbellSquat": "سكوات بالبار",
+    "frontSquat": "سكوات أمامي",
+    "deadlift": "ديدلفت",
+    "romanianDeadlift": "ديدلفت روماني",
+    "overheadPress": "كتف بار واقف",
+    "barbellRow": "تجديف بالبار",
+    "latPulldown": "سحب أمامي",
+    "dumbbellCurl": "بايسبس دمبل",
+    "tricepsPushdown": "ترايسبس كابل",
+    "legPress": "دفع أرجل",
+    "lateralRaise": "رفرفة جانبية",
+    "hipThrust": "هيب ثراست"
   }
 }

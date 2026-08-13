@@ -7,15 +7,15 @@ describe('settingsStore', () => {
     await db.delete();
     await db.open();
     await db.settings.add({
-      difficulty: 'beginner',
       language: 'ar',
       theme: 'system',
+      waterGoal: 8,
       onboardingCompleted: false,
     });
     useSettingsStore.setState({
-      difficulty: 'beginner',
       language: 'ar',
       theme: 'system',
+      waterGoal: 8,
       onboardingCompleted: false,
     });
   });
@@ -23,13 +23,13 @@ describe('settingsStore', () => {
   it('loads settings from database', async () => {
     await useSettingsStore.getState().loadSettings();
     expect(useSettingsStore.getState().language).toBe('ar');
-    expect(useSettingsStore.getState().difficulty).toBe('beginner');
+    expect(useSettingsStore.getState().waterGoal).toBe(8);
   });
 
-  it('persists difficulty change', async () => {
-    await useSettingsStore.getState().setDifficulty('advanced');
-    expect(useSettingsStore.getState().difficulty).toBe('advanced');
+  it('persists water goal change', async () => {
+    await useSettingsStore.getState().setWaterGoal(10);
+    expect(useSettingsStore.getState().waterGoal).toBe(10);
     const stored = await db.settings.toCollection().first();
-    expect(stored.difficulty).toBe('advanced');
+    expect(stored.waterGoal).toBe(10);
   });
 });

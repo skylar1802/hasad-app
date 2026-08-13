@@ -1,81 +1,118 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Link } from 'react-router-dom';
 import PageLayout from '../components/Layout/PageLayout';
-import TaskCard from '../components/Task/TaskCard';
+import HabitCard from '../components/Habits/HabitCard';
 import ProgressBar from '../components/Common/ProgressBar';
 import Toast from '../components/Common/Toast';
-import { useTodayTasks } from '../hooks/useTodayTasks';
+import XPBar from '../components/Game/XPBar';
+import LevelUpModal from '../components/Game/LevelUpModal';
+import { useTodayHabits } from '../hooks/useTodayHabits';
+import { useBattleUnlock, UNLOCK_THRESHOLD } from '../hooks/useBattleUnlock';
 import { getRandomQuote } from '../utils/quotes';
 import { useStreakStore } from '../stores/streakStore';
+import { usePlayerStore } from '../stores/playerStore';
 import { getNextMilestone } from '../utils/milestones';
-import { useCityStore } from '../stores/cityStore';
 
 export default function Home() {
   const { t } = useTranslation();
-  const { todayTasks, completedIds, completeTask, doneCount, timeAlert } = useTodayTasks();
+  const { todayHabits, completedIds, completeHabit, doneCount, completionRate } = useTodayHabits();
   const [toast, setToast] = useState('');
   const [lastQuote, setLastQuote] = useState('');
-  const { streaks, loadStreaks, updateStreak } = useStreakStore();
-  const { updateCityProgress } = useCityStore();
+  const [levelUp, setLevelUp] = useState(null);
+  const { streaks, loadStreaks } = useStreakStore();
+  const { player, loadPlayer } = usePlayerStore();
+  const { unlocked, foughtToday, canBattle } = useBattleUnlock(completionRate, todayHabits.length);
 
   useEffect(() => {
     loadStreaks();
-  }, [loadStreaks]);
+    loadPlayer();
+  }, [loadStreaks, loadPlayer]);
 
   const bestStreak = streaks.reduce((best, s) => (s.currentDays > (best?.currentDays || 0) ? s : best), null);
   const nextMilestone = bestStreak ? getNextMilestone(bestStreak.currentDays) : null;
 
-  const handleComplete = async (taskId) => {
-    await completeTask(taskId);
-    await updateStreak(taskId);
+  const handleComplete = async (habitId) => {
+    const result = await completeHabit(habitId);
     await loadStreaks();
-    await updateCityProgress();
+    if (!result) return;
+
+    if (result.leveledUp) setLevelUp(result.newLevel);
+
     const newDone = doneCount + 1;
-    const category = newDone === todayTasks.length ? 'allDone' : 'taskDone';
+    const category = newDone === todayHabits.length ? 'allDone' : 'habitDone';
     const quote = getRandomQuote(category, lastQuote);
     setLastQuote(quote);
-    setToast(quote);
+    setToast(`+${result.amount} XP — ${quote}`);
   };
+
+  const remainingFor80 = Math.max(0, Math.ceil(todayHabits.length * UNLOCK_THRESHOLD) - doneCount);
 
   return (
     <PageLayout title={t('home.today')}>
+      {player && <div className="mb-4"><XPBar xp={player.xp} /></div>}
+
       <div className="mb-4">
         <div className="flex items-center justify-between mb-1.5">
           <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">
-            {t('home.progress', { done: doneCount, total: todayTasks.length })}
+            {t('home.progress', { done: doneCount, total: todayHabits.length })}
           </span>
-          <span className="text-xs text-gray-400">{Math.round((doneCount / (todayTasks.length || 1)) * 100)}%</span>
+          <span className="text-xs text-gray-400">{Math.round((doneCount / (todayHabits.length || 1)) * 100)}%</span>
         </div>
-        <ProgressBar value={doneCount} max={todayTasks.length} />
+        <ProgressBar value={doneCount} max={todayHabits.length} />
       </div>
 
+      {todayHabits.length > 0 && (
+        <Link
+          to="/journey"
+          className={`block mb-4 p-4 rounded-xl border text-center transition-colors ${
+            canBattle
+              ? 'bg-gradient-to-l from-purple-500/15 to-amber-500/15 border-purple-300 dark:border-purple-700'
+              : foughtToday && unlocked
+                ? 'bg-green-50 dark:bg-green-900/15 border-green-200 dark:border-green-800'
+                : 'bg-gray-50 dark:bg-gray-900 border-gray-200 dark:border-gray-800'
+          }`}
+        >
+          {canBattle ? (
+            <>
+              <p className="text-2xl mb-1">⚔️</p>
+              <p className="text-sm font-bold text-purple-700 dark:text-purple-300">{t('home.battleReady')}</p>
+            </>
+          ) : foughtToday && unlocked ? (
+            <p className="text-sm font-bold text-green-700 dark:text-green-300">✅ {t('home.battleDone')}</p>
+          ) : (
+            <>
+              <p className="text-2xl mb-1">🔒</p>
+              <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
+                {t('home.battleLocked', { count: remainingFor80 })}
+              </p>
+            </>
+          )}
+        </Link>
+      )}
+
       {nextMilestone && (
-        <div className="mt-3 p-3 bg-amber-50 dark:bg-amber-900/15 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-700 dark:text-amber-300 text-center font-medium">
+        <div className="mb-4 p-3 bg-amber-50 dark:bg-amber-900/15 border border-amber-200 dark:border-amber-800 rounded-xl text-xs text-amber-700 dark:text-amber-300 text-center font-medium">
           {t('home.nextMilestone', { days: nextMilestone.remaining, milestone: t(`milestones.${nextMilestone.key}`) })}
         </div>
       )}
 
-      {timeAlert?.overloaded && (
-        <div className="mb-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-xs text-red-700 dark:text-red-300">
-          {t('home.timeAlert', { needed: timeAlert.needed, available: timeAlert.available })}
-        </div>
-      )}
-
       <div className="flex flex-col gap-2.5">
-        {todayTasks.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            completed={completedIds.has(task.id)}
+        {todayHabits.map((habit) => (
+          <HabitCard
+            key={habit.id}
+            habit={habit}
+            completed={completedIds.has(habit.id)}
             onComplete={handleComplete}
           />
         ))}
-        {todayTasks.length === 0 && (
-          <p className="text-center text-gray-400 py-12 text-sm">{t('home.allDone')}</p>
+        {todayHabits.length === 0 && (
+          <p className="text-center text-gray-400 py-12 text-sm">{t('home.noHabits')}</p>
         )}
       </div>
 
       <Toast message={toast} onClose={() => setToast('')} />
+      <LevelUpModal level={levelUp} open={levelUp != null} onClose={() => setLevelUp(null)} />
     </PageLayout>
   );
 }

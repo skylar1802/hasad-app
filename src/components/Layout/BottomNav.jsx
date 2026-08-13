@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 const tabs = [
   { path: '/', icon: '🏠', key: 'home' },
-  { path: '/tasks', icon: '📋', key: 'tasks' },
-  { path: '/punishments', icon: '⚡', key: 'punishments' },
-  { path: '/city', icon: '🏰', key: 'city' },
-  { path: '/stats', icon: '📊', key: 'stats' },
+  { path: '/habits', icon: '✅', key: 'habits' },
+  { path: '/fitness', icon: '💪', key: 'fitness' },
+  { path: '/journey', icon: '⚔️', key: 'journey' },
+  { path: '/dashboard', icon: '📊', key: 'dashboard' },
 ];
 
 export default function BottomNav() {

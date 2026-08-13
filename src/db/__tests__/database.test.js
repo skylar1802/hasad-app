@@ -10,24 +10,35 @@ describe('database', () => {
   it('has all required tables', () => {
     const tableNames = db.tables.map((t) => t.name).sort();
     expect(tableNames).toEqual([
-      'badges', 'castle', 'categories', 'cityBuildings',
-      'punishments', 'settings', 'streaks', 'taskCompletions', 'tasks',
+      'battles', 'categories', 'exercises', 'habitCompletions', 'habits',
+      'items', 'meals', 'personalRecords', 'player', 'settings', 'streaks',
+      'waterLogs', 'workoutSets', 'workouts', 'xpEvents',
     ]);
   });
 
-  it('can add and retrieve a task', async () => {
-    const id = await db.tasks.add({
+  it('can add and retrieve a habit', async () => {
+    const id = await db.habits.add({
       name: 'صلاة الفجر',
       categoryId: 1,
       recurrence: 'daily',
       recurrenceDays: [],
       priority: 'urgent',
-      estimatedMinutes: 10,
-      deadline: '05:30',
       createdAt: new Date().toISOString(),
     });
-    const task = await db.tasks.get(id);
-    expect(task.name).toBe('صلاة الفجر');
-    expect(task.priority).toBe('urgent');
+    const habit = await db.habits.get(id);
+    expect(habit.name).toBe('صلاة الفجر');
+    expect(habit.priority).toBe('urgent');
+  });
+
+  it('enforces one water log and one battle per date', async () => {
+    await db.waterLogs.add({ date: '2026-08-13', cups: 3, goal: 8, goalXpAwarded: false });
+    await expect(
+      db.waterLogs.add({ date: '2026-08-13', cups: 1, goal: 8, goalXpAwarded: false })
+    ).rejects.toThrow();
+
+    await db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'won' });
+    await expect(
+      db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'won' })
+    ).rejects.toThrow();
   });
 });

@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: 'حصاد - Hasad',
         short_name: 'حصاد',
-        description: 'تطبيق إدارة المهام بنظام العقوبات والمكافآت',
+        description: 'تطبيق عادات ولياقة على شكل لعبة — ازرع عاداتك واحصد قوتك',
         theme_color: '#c8922a',
         background_color: '#f0ebe3',
         display: 'standalone',
@@ -30,5 +30,7 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: './src/test-setup.js',
+    // forks workers fail to start in this environment
+    pool: 'threads',
   },
 });

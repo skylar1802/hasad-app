@@ -2,10 +2,11 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import BottomNav from './components/Layout/BottomNav';
 import Home from './pages/Home';
-import Tasks from './pages/Tasks';
-import Punishments from './pages/Punishments';
-import City from './pages/City';
-import Stats from './pages/Stats';
+import Habits from './pages/Habits';
+import Fitness from './pages/Fitness';
+import Journey from './pages/Journey';
+import Battle from './pages/Battle';
+import Dashboard from './pages/Dashboard';
 import Onboarding from './pages/Onboarding';
 import Settings from './pages/Settings';
 import { seedDatabase } from './db/seed';
@@ -39,10 +40,11 @@ export default function App() {
     <BrowserRouter basename="/hasad-app">
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/tasks" element={<Tasks />} />
-        <Route path="/punishments" element={<Punishments />} />
-        <Route path="/city" element={<City />} />
-        <Route path="/stats" element={<Stats />} />
+        <Route path="/habits" element={<Habits />} />
+        <Route path="/fitness" element={<Fitness />} />
+        <Route path="/journey" element={<Journey />} />
+        <Route path="/journey/battle" element={<Battle />} />
+        <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/settings" element={<Settings />} />
       </Routes>
       <BottomNav />

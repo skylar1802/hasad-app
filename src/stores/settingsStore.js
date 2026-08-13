@@ -3,29 +3,23 @@ import { db } from '../db/database';
 import i18n from '../i18n';
 
 export const useSettingsStore = create((set) => ({
-  difficulty: 'beginner',
   language: 'ar',
   theme: 'system',
+  waterGoal: 8,
   onboardingCompleted: false,
 
   loadSettings: async () => {
     const settings = await db.settings.toCollection().first();
     if (settings) {
       set({
-        difficulty: settings.difficulty,
         language: settings.language,
         theme: settings.theme,
+        waterGoal: settings.waterGoal ?? 8,
         onboardingCompleted: settings.onboardingCompleted,
       });
       document.documentElement.dir = settings.language === 'ar' ? 'rtl' : 'ltr';
       await i18n.changeLanguage(settings.language);
     }
-  },
-
-  setDifficulty: async (difficulty) => {
-    set({ difficulty });
-    const settings = await db.settings.toCollection().first();
-    if (settings) await db.settings.update(settings.id, { difficulty });
   },
 
   setLanguage: async (language) => {
@@ -40,6 +34,12 @@ export const useSettingsStore = create((set) => ({
     set({ theme });
     const settings = await db.settings.toCollection().first();
     if (settings) await db.settings.update(settings.id, { theme });
+  },
+
+  setWaterGoal: async (waterGoal) => {
+    set({ waterGoal });
+    const settings = await db.settings.toCollection().first();
+    if (settings) await db.settings.update(settings.id, { waterGoal });
   },
 
   completeOnboarding: async () => {

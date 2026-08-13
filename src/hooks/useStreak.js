@@ -2,7 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { useStreakStore } from '../stores/streakStore';
 import { getNextMilestone, getCurrentBadge } from '../utils/milestones';
 
-export function useStreak(taskId) {
+export function useStreak(habitId) {
   const { streaks, loadStreaks } = useStreakStore();
 
   useEffect(() => {
@@ -10,8 +10,8 @@ export function useStreak(taskId) {
   }, [loadStreaks]);
 
   const streak = useMemo(
-    () => streaks.find((s) => s.taskId === taskId) || null,
-    [streaks, taskId]
+    () => streaks.find((s) => s.habitId === habitId) || null,
+    [streaks, habitId]
   );
 
   const currentDays = streak?.currentDays || 0;

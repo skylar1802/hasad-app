@@ -3,9 +3,11 @@ import PageLayout from '../components/Layout/PageLayout';
 import { useSettingsStore } from '../stores/settingsStore';
 import i18n from '../i18n';
 
+const WATER_OPTIONS = [6, 8, 10, 12];
+
 export default function Settings() {
   const { t } = useTranslation();
-  const { difficulty, language, theme, setDifficulty, setLanguage, setTheme } = useSettingsStore();
+  const { language, theme, waterGoal, setLanguage, setTheme, setWaterGoal } = useSettingsStore();
 
   const handleLanguageChange = (lang) => {
     setLanguage(lang);
@@ -15,16 +17,6 @@ export default function Settings() {
   return (
     <PageLayout title={t('settings.title')}>
       <div className="flex flex-col gap-6">
-        <Section label={t('settings.level')}>
-          <ToggleGroup value={difficulty} onChange={setDifficulty}
-            options={[
-              { value: 'beginner', label: t('settings.beginner') },
-              { value: 'intermediate', label: t('settings.intermediate') },
-              { value: 'advanced', label: t('settings.advanced') },
-            ]}
-          />
-        </Section>
-
         <Section label={t('settings.language')}>
           <ToggleGroup value={language} onChange={handleLanguageChange}
             options={[
@@ -41,6 +33,12 @@ export default function Settings() {
               { value: 'dark', label: t('settings.dark') },
               { value: 'system', label: t('settings.system') },
             ]}
+          />
+        </Section>
+
+        <Section label={t('settings.waterGoal')}>
+          <ToggleGroup value={waterGoal} onChange={setWaterGoal}
+            options={WATER_OPTIONS.map((n) => ({ value: n, label: `${n} 🥤` }))}
           />
         </Section>
       </div>
