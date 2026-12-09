@@ -6,7 +6,7 @@ import { getLocalDateKey } from '../utils/dateUtils';
 const PRIORITY_ORDER = { urgent: 0, important: 1, flexible: 2 };
 
 export function useTodayHabits() {
-  const { habits, loadHabits, completeHabit, getTodayCompletions } = useHabitStore();
+  const { habits, loadHabits, completeHabit, uncompleteHabit, getTodayCompletions } = useHabitStore();
   const [completedIds, setCompletedIds] = useState(new Set());
 
   const loadCompletions = useCallback(async () => {
@@ -28,6 +28,13 @@ export function useTodayHabits() {
     return result;
   };
 
+  const handleUncomplete = async (habitId) => {
+    if (!completedIds.has(habitId)) return false;
+    const ok = await uncompleteHabit(habitId);
+    await loadCompletions();
+    return ok;
+  };
+
   const doneCount = todayHabits.filter((h) => completedIds.has(h.id)).length;
   const completionRate = todayHabits.length > 0 ? doneCount / todayHabits.length : 0;
 
@@ -35,6 +42,7 @@ export function useTodayHabits() {
     todayHabits,
     completedIds,
     completeHabit: handleComplete,
+    uncompleteHabit: handleUncomplete,
     completionRate,
     doneCount,
     refresh: loadCompletions,

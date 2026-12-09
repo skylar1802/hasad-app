@@ -16,8 +16,9 @@ export default function MealLog({ onXp }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.name.trim()) return;
-    const xpResult = await addMeal(form);
+    // The name is optional: one tap on type + rating is enough to log.
+    const name = form.name.trim() || t(`nutrition.${form.mealType}`);
+    const xpResult = await addMeal({ ...form, name });
     if (xpResult && xpResult.amount > 0 && onXp) onXp(xpResult);
     setForm((f) => ({ ...f, name: '' }));
   };

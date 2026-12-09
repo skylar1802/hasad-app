@@ -74,7 +74,7 @@ describe('playerStore', () => {
       expect(await usePlayerStore.getState().startBattle()).toBeNull();
     });
 
-    it('starts weakened when yesterday was under 80%', async () => {
+    it('starts inspired (never weakened) when yesterday was at least 80%', async () => {
       const yesterday = new Date();
       yesterday.setDate(yesterday.getDate() - 1);
       const yKey = getLocalDateKey(yesterday);
@@ -83,9 +83,19 @@ describe('playerStore', () => {
         { id: 2, name: 'b', recurrence: 'daily', recurrenceDays: [], priority: 'urgent', createdAt: '2026-01-01T00:00:00.000Z' },
       ]);
       await db.habitCompletions.add({ habitId: 1, date: yKey, completedAt: new Date().toISOString() });
+      expect((await usePlayerStore.getState().startBattle()).inspired).toBe(false);
 
+      await db.habitCompletions.add({ habitId: 2, date: yKey, completedAt: new Date().toISOString() });
       const battle = await usePlayerStore.getState().startBattle();
-      expect(battle.weakened).toBe(true);
+      expect(battle.inspired).toBe(true);
+      expect(battle.weakened).toBeUndefined();
+    });
+
+    it('starts pumped when a workout was logged today', async () => {
+      await db.workouts.add({ date: getLocalDateKey(), startedAt: new Date().toISOString(), note: '', xpAwarded: 0 });
+      const battle = await usePlayerStore.getState().startBattle();
+      expect(battle.pumped).toBe(true);
+      expect(battle.hero.attack).toBeGreaterThan(10);
     });
 
     it('resolveBattle on a win records the battle, awards XP, and advances the stage', async () => {
@@ -114,7 +124,29 @@ describe('playerStore', () => {
       expect((await db.battles.toArray())[0].result).toBe('lost');
     });
 
-    it('second resolve on the same day is rejected by the unique date index', async () => {
+    it('allows one retry after a loss, then blocks', async () => {
+      const first = await usePlayerStore.getState().startBattle();
+      first.status = 'lost';
+      const r1 = await usePlayerStore.getState().resolveBattle(first);
+      expect(r1.canRetry).toBe(true);
+
+      const second = await usePlayerStore.getState().startBattle();
+      expect(second).not.toBeNull();
+      second.status = 'lost';
+      const r2 = await usePlayerStore.getState().resolveBattle(second);
+      expect(r2.canRetry).toBe(false);
+      expect(await usePlayerStore.getState().startBattle()).toBeNull();
+    });
+
+    it('auto-equips loot that beats the empty slot', async () => {
+      const battle = await usePlayerStore.getState().startBattle();
+      battle.status = 'won';
+      const result = await usePlayerStore.getState().resolveBattle(battle, () => 0.1);
+      expect(result.loot.autoEquipped).toBe(true);
+      expect((await db.items.get(result.loot.id)).equippedSlot).toBe(result.loot.slot);
+    });
+
+    it('second resolve on the same day after a win is rejected', async () => {
       const battle = await usePlayerStore.getState().startBattle();
       battle.status = 'won';
       await usePlayerStore.getState().resolveBattle(battle, () => 0.5);

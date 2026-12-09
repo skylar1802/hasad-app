@@ -50,13 +50,15 @@ export const useHabitStore = create((set) => ({
     const habit = await db.habits.get(habitId);
     if (!habit) return null;
 
+    const { newDays, newMilestone, usedFreeze, snapshot } = await useStreakStore.getState().updateStreak(habitId);
+
     await db.habitCompletions.add({
       habitId,
       date,
       completedAt: new Date().toISOString(),
+      // Lets a mistaken tap be undone exactly (see uncompleteHabit).
+      prevStreak: snapshot,
     });
-
-    const { newDays, newMilestone } = await useStreakStore.getState().updateStreak(habitId);
 
     const { awardXp } = usePlayerStore.getState();
     const habitXp = XP.habit[habit.priority] ?? XP.habit.flexible;
@@ -75,7 +77,29 @@ export const useHabitStore = create((set) => ({
       };
     }
 
-    return { ...result, newDays, newMilestone };
+    return { ...result, newDays, newMilestone, usedFreeze };
+  },
+
+  // Undo today's completion: remove the row, restore the streak as it was,
+  // drop today's habit + milestone XP for it, and re-sum the XP ledger.
+  uncompleteHabit: async (habitId) => {
+    const date = getLocalDateKey();
+    const completion = await db.habitCompletions
+      .where('habitId').equals(habitId)
+      .and((c) => c.date === date)
+      .first();
+    if (!completion) return false;
+
+    await db.habitCompletions.delete(completion.id);
+    if (completion.prevStreak !== undefined) {
+      await useStreakStore.getState().restoreStreak(habitId, completion.prevStreak);
+    }
+    await db.xpEvents
+      .where('date').equals(date)
+      .and((e) => (e.source === 'habit' || e.source === 'milestone') && e.refId === habitId)
+      .delete();
+    await usePlayerStore.getState().recomputeXp();
+    return true;
   },
 
   getTodayCompletions: async () => {

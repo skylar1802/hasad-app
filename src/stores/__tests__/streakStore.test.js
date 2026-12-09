@@ -18,7 +18,7 @@ describe('streakStore', () => {
     it('creates a new streak at 1 day and reports no milestone', async () => {
       const result = await useStreakStore.getState().updateStreak(1);
 
-      expect(result).toEqual({ newDays: 1, newMilestone: null });
+      expect(result).toMatchObject({ newDays: 1, newMilestone: null, usedFreeze: false });
       const streak = await db.streaks.where('habitId').equals(1).first();
       expect(streak.currentDays).toBe(1);
       expect(streak.lastCompletedDate).toBe(today());
@@ -33,7 +33,7 @@ describe('streakStore', () => {
 
       const result = await useStreakStore.getState().updateStreak(1);
 
-      expect(result).toEqual({ newDays: 3, newMilestone: null });
+      expect(result).toMatchObject({ newDays: 3, newMilestone: null });
       const all = await db.streaks.where('habitId').equals(1).toArray();
       expect(all.length).toBe(1);
       expect(all[0].currentDays).toBe(3);
@@ -52,10 +52,48 @@ describe('streakStore', () => {
       expect(streak.longestDays).toBe(5);
     });
 
-    it('resets to 1 after a missed day, keeping longestDays', async () => {
+    it('forgives one missed day with a freeze, once per week', async () => {
       await db.streaks.add({
         habitId: 1, currentDays: 10, longestDays: 15,
         lastCompletedDate: twoDaysAgo(), milestoneReached: 7, xpMilestonesAwarded: [7],
+      });
+
+      const result = await useStreakStore.getState().updateStreak(1);
+      expect(result.newDays).toBe(11);
+      expect(result.usedFreeze).toBe(true);
+      const streak = await db.streaks.where('habitId').equals(1).first();
+      expect(streak.lastFreezeDate).toBe(today());
+    });
+
+    it('resets when the freeze was used within the last week', async () => {
+      await db.streaks.add({
+        habitId: 1, currentDays: 10, longestDays: 15,
+        lastCompletedDate: twoDaysAgo(), milestoneReached: 7, xpMilestonesAwarded: [7],
+        lastFreezeDate: addDays(today(), -3),
+      });
+
+      const result = await useStreakStore.getState().updateStreak(1);
+      expect(result.newDays).toBe(1);
+    });
+
+    it('counts a weekly habit as consecutive across its off days', async () => {
+      const lastWeek = addDays(today(), -7);
+      const dow = new Date().getDay();
+      await db.habits.add({ id: 5, name: 'w', recurrence: 'weekly', recurrenceDays: [dow], priority: 'important' });
+      await db.streaks.add({
+        habitId: 5, currentDays: 3, longestDays: 3,
+        lastCompletedDate: lastWeek, milestoneReached: null, xpMilestonesAwarded: [],
+      });
+
+      const result = await useStreakStore.getState().updateStreak(5);
+      expect(result.newDays).toBe(4);
+      expect(result.usedFreeze).toBe(false);
+    });
+
+    it('resets to 1 after two missed days, keeping longestDays', async () => {
+      await db.streaks.add({
+        habitId: 1, currentDays: 10, longestDays: 15,
+        lastCompletedDate: addDays(today(), -3), milestoneReached: 7, xpMilestonesAwarded: [7],
       });
 
       const result = await useStreakStore.getState().updateStreak(1);
@@ -74,7 +112,7 @@ describe('streakStore', () => {
 
       const result = await useStreakStore.getState().updateStreak(1);
 
-      expect(result).toEqual({ newDays: 7, newMilestone: 7 });
+      expect(result).toMatchObject({ newDays: 7, newMilestone: 7 });
       const streak = await db.streaks.where('habitId').equals(1).first();
       expect(streak.xpMilestonesAwarded).toEqual([7]);
     });

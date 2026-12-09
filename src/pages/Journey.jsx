@@ -8,7 +8,7 @@ import EquipmentSheet from '../components/Game/EquipmentSheet';
 import XPBar from '../components/Game/XPBar';
 import { usePlayerStore } from '../stores/playerStore';
 import { useTodayHabits } from '../hooks/useTodayHabits';
-import { useBattleUnlock } from '../hooks/useBattleUnlock';
+import { useBattleUnlock, UNLOCK_THRESHOLD } from '../hooks/useBattleUnlock';
 
 const SECTIONS = ['map', 'equipment'];
 
@@ -18,7 +18,7 @@ export default function Journey() {
   const [section, setSection] = useState('map');
   const { player, items, loadPlayer } = usePlayerStore();
   const { completionRate, todayHabits, doneCount } = useTodayHabits();
-  const { unlocked, foughtToday, canBattle } = useBattleUnlock(completionRate, todayHabits.length);
+  const { unlocked, foughtToday, canBattle, wonToday } = useBattleUnlock(completionRate, todayHabits.length);
 
   useEffect(() => { loadPlayer(); }, [loadPlayer]);
 
@@ -43,10 +43,10 @@ export default function Journey() {
           {canBattle
             ? `⚔️ ${t('game.ui.startBattle')}`
             : foughtToday && unlocked
-              ? `✅ ${t('home.battleDone')}`
+              ? (wonToday ? `✅ ${t('home.battleDone')}` : `🌙 ${t('home.battleTomorrow')}`)
               : `🔒 ${t('game.ui.lockedHint', {
                   done: doneCount,
-                  needed: Math.ceil(todayHabits.length * 0.8),
+                  needed: Math.max(1, Math.ceil(todayHabits.length * UNLOCK_THRESHOLD)),
                 })}`}
         </button>
 
