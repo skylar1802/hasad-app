@@ -8,6 +8,7 @@ import { enemyForStage } from '../game/enemyFactory';
 import { createBattle } from '../game/battleEngine';
 import { rollLoot } from '../game/lootEngine';
 import { completionRateOn } from '../utils/habitSchedule';
+import { MAX_ATTEMPTS_PER_DAY } from '../hooks/useBattleUnlock';
 
 async function getPlayerRow() {
   let player = await db.player.toCollection().first();
@@ -86,12 +87,13 @@ export const usePlayerStore = create((set, get) => ({
 
   getEquippedItems: () => get().items.filter((i) => i.equippedSlot),
 
-  // Builds the initial battle state. The "weakened" debuff is computed from
-  // yesterday's completion rate (<80% with habits scheduled), never stored.
+  // Builds the initial battle state. Buffs are computed, never stored:
+  // "inspired" = yesterday ≥80% of habits, "pumped" = a workout today.
+  // Nothing ever weakens the hero.
   startBattle: async () => {
     const date = getLocalDateKey();
-    const alreadyFought = await db.battles.where('date').equals(date).count();
-    if (alreadyFought > 0) return null;
+    const todays = await db.battles.where('date').equals(date).toArray();
+    if (todays.some((b) => b.result === 'won') || todays.length >= MAX_ATTEMPTS_PER_DAY) return null;
 
     const player = await getPlayerRow();
     const items = await db.items.toArray();
@@ -102,49 +104,55 @@ export const usePlayerStore = create((set, get) => ({
     const yesterdayCompletions = await db.habitCompletions
       .where('date').equals(yesterday).toArray();
     const { rate } = completionRateOn(yesterday, habits, yesterdayCompletions);
-    const weakened = rate != null && rate < 0.8;
+    const inspired = rate != null && rate >= 0.8;
+    const pumped = (await db.workouts.where('date').equals(date).count()) > 0;
 
-    const hero = heroStats(player.level, equipped, { weakened });
+    const hero = heroStats(player.level, equipped, { inspired, pumped });
     // Deterministic enemy variety without storing anything: vary by date
     const pickIndex = date.split('-').reduce((sum, part) => sum + Number(part), 0);
-    const enemy = enemyForStage(player.stage, pickIndex);
+    const enemy = enemyForStage(player.stage, pickIndex, player.level);
 
     set({ player, items });
-    return createBattle({ hero, enemy, weakened });
+    return createBattle({ hero, enemy, inspired, pumped });
   },
 
-  // Persists the battle outcome. Win → loot + XP + stage++. The unique
-  // battles.date index guarantees one battle per day even under races.
+  // Persists the battle outcome. Win → loot (auto-equipped when it beats the
+  // current slot) + XP + stage++. A loss can be retried once the same day.
   resolveBattle: async (battleState, rng = Math.random) => {
     const date = getLocalDateKey();
+    const todays = await db.battles.where('date').equals(date).toArray();
+    if (todays.some((b) => b.result === 'won') || todays.length >= MAX_ATTEMPTS_PER_DAY) return null;
+
     const player = await getPlayerRow();
     const won = battleState.status === 'won';
     const isBoss = battleState.enemy.isBoss;
 
     let lootItemId = null;
     let loot = null;
+    let autoEquipped = false;
     if (won) {
       loot = rollLoot(player.stage, isBoss, rng);
-      if (loot) lootItemId = await db.items.add(loot);
+      if (loot) {
+        const current = await db.items.where('slot').equals(loot.slot)
+          .filter((i) => !!i.equippedSlot).first();
+        autoEquipped = !current || itemPower(loot) > itemPower(current);
+        lootItemId = await db.items.add(loot);
+        if (autoEquipped) await get().equipItem(lootItemId);
+      }
     }
 
-    try {
-      await db.battles.add({
-        date,
-        stage: player.stage,
-        isBoss,
-        result: won ? 'won' : 'lost',
-        weakened: battleState.weakened,
-        turns: battleState.turn,
-        xpAwarded: won ? (isBoss ? XP.bossWin : XP.battleWin) : 0,
-        lootItemId,
-        createdAt: new Date().toISOString(),
-      });
-    } catch {
-      // Duplicate date — battle already recorded today; undo the loot row.
-      if (lootItemId) await db.items.delete(lootItemId);
-      return null;
-    }
+    await db.battles.add({
+      date,
+      stage: player.stage,
+      isBoss,
+      result: won ? 'won' : 'lost',
+      inspired: !!battleState.inspired,
+      pumped: !!battleState.pumped,
+      turns: battleState.turn,
+      xpAwarded: won ? (isBoss ? XP.bossWin : XP.battleWin) : 0,
+      lootItemId,
+      createdAt: new Date().toISOString(),
+    });
 
     let xpResult = null;
     if (won) {
@@ -158,6 +166,12 @@ export const usePlayerStore = create((set, get) => ({
     }
 
     await get().loadPlayer();
-    return { won, loot: loot && { ...loot, id: lootItemId }, xpResult };
+    const canRetry = !won && todays.length + 1 < MAX_ATTEMPTS_PER_DAY;
+    return { won, canRetry, loot: loot && { ...loot, id: lootItemId, autoEquipped }, xpResult };
   },
 }));
+
+// Rough single-number value of an item, for auto-equip comparisons.
+export function itemPower(item) {
+  return (item.atk || 0) * 3 + (item.def || 0) * 3 + (item.hp || 0) * 0.75;
+}

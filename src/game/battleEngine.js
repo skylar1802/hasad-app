@@ -17,7 +17,7 @@ function damage(atk, def, mult, rng) {
   return { amount: Math.max(1, Math.round(raw)), crit };
 }
 
-export function createBattle({ hero, enemy, weakened = false }) {
+export function createBattle({ hero, enemy, inspired = false, pumped = false }) {
   return {
     hero: {
       hp: hero.maxHp,
@@ -28,10 +28,14 @@ export function createBattle({ hero, enemy, weakened = false }) {
       defending: false,
     },
     enemy: { ...enemy, telegraphing: false, defending: false },
-    weakened,
+    inspired,
+    pumped,
     turn: 1,
     status: 'active',
-    log: weakened ? [{ type: 'weakened' }] : [],
+    log: [
+      ...(inspired ? [{ type: 'inspired' }] : []),
+      ...(pumped ? [{ type: 'pumped' }] : []),
+    ],
   };
 }
 

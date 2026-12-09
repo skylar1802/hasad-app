@@ -71,3 +71,10 @@ db.version(3).stores({
   castle: null,
   badges: null,
 });
+
+// v4: a lost battle can be retried once per day, so battles.date is no longer
+// unique. The one-win-per-day and two-attempts-per-day rules live in
+// playerStore.startBattle / resolveBattle.
+db.version(4).stores({
+  battles: '++id, date',
+});

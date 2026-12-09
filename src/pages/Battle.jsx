@@ -31,6 +31,14 @@ export default function Battle() {
     });
   }, [startBattle, navigate]);
 
+  const retry = async () => {
+    const state = await startBattle();
+    if (!state) return;
+    setOutcome(null);
+    setBattle(state);
+    setLog(state.log);
+  };
+
   const act = async (action) => {
     if (!battle || battle.status !== 'active') return;
     const next = applyAction(battle, action);
@@ -54,10 +62,19 @@ export default function Battle() {
   return (
     <PageLayout title={t('game.ui.battle')}>
       <div className="flex flex-col gap-4">
-        {battle.weakened && battle.status === 'active' && (
-          <p className="p-2.5 rounded-xl bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-[11px] text-red-600 dark:text-red-300 text-center">
-            {t('game.story.weakened')}
-          </p>
+        {(battle.inspired || battle.pumped) && battle.status === 'active' && (
+          <div className="flex flex-col gap-1.5">
+            {battle.inspired && (
+              <p className="p-2.5 rounded-xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 text-[11px] text-amber-700 dark:text-amber-300 text-center">
+                {t('game.story.inspired')}
+              </p>
+            )}
+            {battle.pumped && (
+              <p className="p-2.5 rounded-xl bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 text-[11px] text-green-700 dark:text-green-300 text-center">
+                {t('game.story.pumped')}
+              </p>
+            )}
+          </div>
         )}
 
         {/* Enemy */}
@@ -97,15 +114,23 @@ export default function Battle() {
             <p className="text-sm font-bold text-gray-900 dark:text-gray-100 mb-1">
               {battle.status === 'won'
                 ? enemy.isFinal ? t('game.story.finale') : t('game.story.victory')
-                : t('game.story.defeat')}
+                : outcome?.canRetry ? t('game.story.defeatRetry') : t('game.story.defeat')}
             </p>
             {outcome?.xpResult && (
               <p className="text-xs text-amber-600 dark:text-amber-400 font-bold">+{outcome.xpResult.amount} XP</p>
             )}
-            <button onClick={() => navigate('/journey')}
-              className="mt-3 px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
-              {t('game.ui.backToJourney')}
-            </button>
+            <div className="flex gap-2 justify-center mt-3">
+              {outcome?.canRetry && (
+                <button onClick={retry}
+                  className="px-6 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition-colors">
+                  🔁 {t('game.ui.retry')}
+                </button>
+              )}
+              <button onClick={() => navigate('/journey')}
+                className="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
+                {t('game.ui.backToJourney')}
+              </button>
+            </div>
           </div>
         )}
 
@@ -135,7 +160,8 @@ function formatLogEntry(entry, t, enemyName) {
     case 'enemyHeavy': return t('game.battle.enemyHeavy', { name: enemyName, dmg: entry.dmg }) + crit;
     case 'enemyTelegraph': return t('game.battle.enemyTelegraph', { name: enemyName });
     case 'enemyDefend': return t('game.battle.enemyDefend', { name: enemyName });
-    case 'weakened': return t('game.story.weakened');
+    case 'inspired': return t('game.story.inspired');
+    case 'pumped': return t('game.story.pumped');
     case 'victory': return t('game.story.victory');
     case 'defeat': return t('game.story.defeat');
     default: return '';

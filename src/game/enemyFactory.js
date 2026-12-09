@@ -20,22 +20,23 @@ const CHAPTER_BOSSES = {
   endless: 'seasonEater',
 };
 
-export const BOSS_HP_MULT = 1.6;
-export const BOSS_STAT_MULT = 1.3;
+// Enemies are a fixed fraction of a bare hero of the same level, so the
+// difficulty stays the same at level 1 and level 30. The stage number only
+// decides the story (chapter, names, bosses). Before, enemies grew one stage
+// per won day while the hero levelled far slower, so battles became
+// unwinnable within a week even for a perfectly consistent player.
+export const NORMAL_RATIO = { hp: 0.9, atk: 1.15, def: 0.8 };
+export const BOSS_RATIO = { hp: 1.0, atk: 1.2, def: 0.9 };
 
-export function enemyForStage(stage, pickIndex = 0) {
+export function enemyForStage(stage, pickIndex = 0, heroLevel = 1) {
   const chapter = chapterForStage(stage);
   const isBoss = isBossStage(stage);
+  const L = Math.max(1, heroLevel);
+  const r = isBoss ? BOSS_RATIO : NORMAL_RATIO;
 
-  let hp = 50 + 12 * stage;
-  let atk = 6 + 1.8 * stage;
-  let def = 3 + 0.9 * stage;
-
-  if (isBoss) {
-    hp *= BOSS_HP_MULT;
-    atk *= BOSS_STAT_MULT;
-    def *= BOSS_STAT_MULT;
-  }
+  const hp = (90 + 10 * L) * r.hp;
+  const atk = (8 + 2 * L) * r.atk;
+  const def = (4 + L) * r.def;
 
   const pool = CHAPTER_ENEMIES[chapter.key];
   const nameKey = isBoss

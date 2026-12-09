@@ -1,14 +1,14 @@
 import { describe, it, expect } from 'vitest';
 import { createBattle, applyAction, SKILL_COOLDOWN } from '../battleEngine';
-import { heroStats, WEAKENED_ATK_MULT, WEAKENED_HP_MULT } from '../heroStats';
+import { heroStats, INSPIRED_ATK_MULT, PUMPED_ATK_MULT, PUMPED_HP_MULT } from '../heroStats';
 import { enemyForStage } from '../enemyFactory';
 
 const midRng = () => 0.5; // no crit, mid variance, enemy always attacks (0.5 < 0.7)
 
-function freshBattle({ weakened = false, stage = 1, level = 1 } = {}) {
-  const hero = heroStats(level, [], { weakened });
-  const enemy = enemyForStage(stage);
-  return createBattle({ hero, enemy, weakened });
+function freshBattle({ stage = 1, level = 1 } = {}) {
+  const hero = heroStats(level, []);
+  const enemy = enemyForStage(stage, 0, level);
+  return createBattle({ hero, enemy });
 }
 
 describe('battleEngine', () => {
@@ -104,12 +104,15 @@ describe('battleEngine', () => {
     expect(applyAction(b, 'attack', midRng)).toBe(b);
   });
 
-  it('weakened hero has reduced attack and max HP', () => {
+  it('consistency buffs only ever raise hero stats', () => {
     const normal = heroStats(5, []);
-    const weak = heroStats(5, [], { weakened: true });
-    expect(weak.attack).toBe(Math.round(normal.attack * WEAKENED_ATK_MULT));
-    expect(weak.maxHp).toBe(Math.round(normal.maxHp * WEAKENED_HP_MULT));
-    expect(weak.defense).toBe(normal.defense);
+    const inspired = heroStats(5, [], { inspired: true });
+    const pumped = heroStats(5, [], { pumped: true });
+    expect(inspired.attack).toBe(Math.round(normal.attack * INSPIRED_ATK_MULT));
+    expect(inspired.maxHp).toBe(normal.maxHp);
+    expect(pumped.attack).toBe(Math.round(normal.attack * PUMPED_ATK_MULT));
+    expect(pumped.maxHp).toBe(Math.round(normal.maxHp * PUMPED_HP_MULT));
+    expect(pumped.defense).toBe(normal.defense);
   });
 
   it('equipped items raise hero stats', () => {
@@ -122,11 +125,27 @@ describe('battleEngine', () => {
 });
 
 describe('enemyFactory', () => {
-  it('scales enemies with stage', () => {
-    const e1 = enemyForStage(1);
-    const e10 = enemyForStage(11);
-    expect(e10.maxHp).toBeGreaterThan(e1.maxHp);
-    expect(e10.attack).toBeGreaterThan(e1.attack);
+  it('scales enemies with hero level, not with stage', () => {
+    expect(enemyForStage(11, 0, 3).maxHp).toBe(enemyForStage(1, 0, 3).maxHp);
+    expect(enemyForStage(1, 0, 10).maxHp).toBeGreaterThan(enemyForStage(1, 0, 3).maxHp);
+    expect(enemyForStage(1, 0, 10).attack).toBeGreaterThan(enemyForStage(1, 0, 3).attack);
+  });
+
+  it('a skilled bare hero beats bosses most of the time at any level', () => {
+    let seed = 1;
+    const rng = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    for (const level of [1, 5, 15]) {
+      let wins = 0;
+      for (let i = 0; i < 200; i++) {
+        let s = createBattle({ hero: heroStats(level, []), enemy: enemyForStage(5, 0, level) });
+        while (s.status === 'active') {
+          const a = s.hero.skillCooldown === 0 ? 'skill' : s.enemy.telegraphing ? 'defend' : 'attack';
+          s = applyAction(s, a, rng);
+        }
+        if (s.status === 'won') wins++;
+      }
+      expect(wins / 200).toBeGreaterThan(0.85);
+    }
   });
 
   it('marks every 5th stage as a boss with multiplied stats', () => {

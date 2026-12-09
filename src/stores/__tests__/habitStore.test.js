@@ -76,4 +76,26 @@ describe('habitStore.completeHabit — the integration chain', () => {
     expect(await db.habitCompletions.count()).toBe(0);
     expect(await db.streaks.count()).toBe(0);
   });
+
+  it('uncompleteHabit undoes completion, streak and XP exactly', async () => {
+    await db.streaks.add({
+      habitId: 1, currentDays: 6, longestDays: 6,
+      lastCompletedDate: addDays(getLocalDateKey(), -1), milestoneReached: null, xpMilestonesAwarded: [],
+    });
+
+    const done = await useHabitStore.getState().completeHabit(1);
+    expect(done.newMilestone).toBe(7);
+    expect((await db.player.toCollection().first()).xp).toBeGreaterThan(0);
+
+    expect(await useHabitStore.getState().uncompleteHabit(1)).toBe(true);
+    expect(await db.habitCompletions.count()).toBe(0);
+    const streak = await db.streaks.where('habitId').equals(1).first();
+    expect(streak.currentDays).toBe(6);
+    expect(streak.xpMilestonesAwarded).toEqual([]);
+    expect((await db.player.toCollection().first()).xp).toBe(0);
+
+    // Completing again re-awards everything (no dedupe leftovers).
+    const again = await useHabitStore.getState().completeHabit(1);
+    expect(again.amount).toBe(15 + 50);
+  });
 });

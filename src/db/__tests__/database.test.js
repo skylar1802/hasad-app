@@ -30,15 +30,14 @@ describe('database', () => {
     expect(habit.priority).toBe('urgent');
   });
 
-  it('enforces one water log and one battle per date', async () => {
+  it('enforces one water log per date but allows a battle retry', async () => {
     await db.waterLogs.add({ date: '2026-08-13', cups: 3, goal: 8, goalXpAwarded: false });
     await expect(
       db.waterLogs.add({ date: '2026-08-13', cups: 1, goal: 8, goalXpAwarded: false })
     ).rejects.toThrow();
 
-    await db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'won' });
-    await expect(
-      db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'won' })
-    ).rejects.toThrow();
+    await db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'lost' });
+    await db.battles.add({ date: '2026-08-13', stage: 1, isBoss: false, result: 'lost' });
+    expect(await db.battles.where('date').equals('2026-08-13').count()).toBe(2);
   });
 });

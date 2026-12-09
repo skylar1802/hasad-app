@@ -16,13 +16,13 @@ import { getNextMilestone } from '../utils/milestones';
 
 export default function Home() {
   const { t } = useTranslation();
-  const { todayHabits, completedIds, completeHabit, doneCount, completionRate } = useTodayHabits();
+  const { todayHabits, completedIds, completeHabit, uncompleteHabit, doneCount, completionRate } = useTodayHabits();
   const [toast, setToast] = useState('');
   const [lastQuote, setLastQuote] = useState('');
   const [levelUp, setLevelUp] = useState(null);
   const { streaks, loadStreaks } = useStreakStore();
   const { player, loadPlayer } = usePlayerStore();
-  const { unlocked, foughtToday, canBattle } = useBattleUnlock(completionRate, todayHabits.length);
+  const { unlocked, foughtToday, canBattle, wonToday } = useBattleUnlock(completionRate, todayHabits.length);
 
   useEffect(() => {
     loadStreaks();
@@ -33,6 +33,12 @@ export default function Home() {
   const nextMilestone = bestStreak ? getNextMilestone(bestStreak.currentDays) : null;
 
   const handleComplete = async (habitId) => {
+    if (completedIds.has(habitId)) {
+      await uncompleteHabit(habitId);
+      await loadStreaks();
+      await loadPlayer();
+      return;
+    }
     const result = await completeHabit(habitId);
     await loadStreaks();
     if (!result) return;
@@ -43,10 +49,11 @@ export default function Home() {
     const category = newDone === todayHabits.length ? 'allDone' : 'habitDone';
     const quote = getRandomQuote(category, lastQuote);
     setLastQuote(quote);
-    setToast(`+${result.amount} XP — ${quote}`);
+    const freezeNote = result.usedFreeze ? ` — ${t('home.freezeUsed')}` : '';
+    setToast(`+${result.amount} XP — ${quote}${freezeNote}`);
   };
 
-  const remainingFor80 = Math.max(0, Math.ceil(todayHabits.length * UNLOCK_THRESHOLD) - doneCount);
+  const remainingToUnlock = Math.max(1, Math.ceil(todayHabits.length * UNLOCK_THRESHOLD) - doneCount);
 
   return (
     <PageLayout title={t('home.today')}>
@@ -79,15 +86,24 @@ export default function Home() {
               <p className="text-sm font-bold text-purple-700 dark:text-purple-300">{t('home.battleReady')}</p>
             </>
           ) : foughtToday && unlocked ? (
-            <p className="text-sm font-bold text-green-700 dark:text-green-300">✅ {t('home.battleDone')}</p>
+            <p className="text-sm font-bold text-green-700 dark:text-green-300">
+              {wonToday ? `✅ ${t('home.battleDone')}` : `🌙 ${t('home.battleTomorrow')}`}
+            </p>
           ) : (
             <>
               <p className="text-2xl mb-1">🔒</p>
               <p className="text-xs font-medium text-gray-500 dark:text-gray-400">
-                {t('home.battleLocked', { count: remainingFor80 })}
+                {t('home.battleLocked', { count: remainingToUnlock })}
               </p>
             </>
           )}
+        </Link>
+      )}
+
+      {!localStorage.getItem('hasad.reminderAdded') && (
+        <Link to="/settings"
+          className="block mb-4 p-3 rounded-xl bg-sky-50 dark:bg-sky-900/15 border border-sky-200 dark:border-sky-800 text-xs text-sky-700 dark:text-sky-300 text-center font-medium">
+          ⏰ {t('reminder.homeCta')}
         </Link>
       )}
 

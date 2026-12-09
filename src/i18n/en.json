@@ -1,5 +1,7 @@
 {
-  "app": { "name": "Hasad" },
+  "app": {
+    "name": "Hasad"
+  },
   "nav": {
     "home": "Home",
     "habits": "Habits",
@@ -14,7 +16,9 @@
     "noHabits": "No habits today — add yours from the Habits tab",
     "battleReady": "Today's battle is ready! Tap to fight",
     "battleDone": "Today's battle done — come back tomorrow",
-    "battleLocked": "Complete {{count}} more habits to unlock today's battle (80%)"
+    "battleLocked": "Complete {{count}} more habits or log a workout to unlock today's battle",
+    "battleTomorrow": "Rest today, a new battle awaits tomorrow",
+    "freezeUsed": "❄️ A streak freeze saved your streak"
   },
   "habits": {
     "add": "Add Habit",
@@ -109,7 +113,7 @@
       "def": "DEF",
       "battle": "Battle",
       "startBattle": "Start today's battle",
-      "lockedHint": "Complete {{needed}} habits to unlock the battle ({{done}} now)",
+      "lockedHint": "Complete {{needed}} habits or log a workout to unlock ({{done}} so far)",
       "map": "Map",
       "equipment": "Equipment",
       "noItems": "No equipment yet — defeat monsters to earn loot",
@@ -122,7 +126,10 @@
       "skill": "Harvest Strike",
       "skillCooldown": "In {{turns}} turns",
       "lootTitle": "Loot!",
-      "backToJourney": "Back to journey"
+      "backToJourney": "Back to journey",
+      "retry": "Try again",
+      "autoEquipped": "Loot equipped automatically, it's stronger",
+      "great": "Great"
     },
     "chapters": {
       "c1": "Chapter 1: The Barren Desert",
@@ -181,10 +188,12 @@
     },
     "story": {
       "intro": "The Season-Eater stole the Golden Harvest Seed and the land withered. Every day you honor your habits, your hero grows stronger and one step closer to reclaiming it.",
-      "weakened": "Yesterday's neglect weighs on your armor... you enter the battle weakened",
       "victory": "Victory! The land blooms a little more",
-      "defeat": "Defeated... but tomorrow brings a new battle. Keep your habits and return stronger",
-      "finale": "🌾 You reclaimed the Golden Harvest Seed! The land returns to life — but the journey continues"
+      "defeat": "Defeated... but tomorrow brings a new battle. A workout makes you stronger",
+      "finale": "🌾 You reclaimed the Golden Harvest Seed! The land returns to life — but the journey continues",
+      "inspired": "✨ Yesterday's consistency inspires you: stronger attack today",
+      "pumped": "💪 Today's workout powers you up: more attack and HP",
+      "defeatRetry": "Defeated this time... you have one more try today"
     }
   },
   "dashboard": {
@@ -214,18 +223,24 @@
   },
   "onboarding": {
     "welcome": "Welcome to Hasad",
-    "welcomeDesc": "Plant your habits, harvest your strength — a habit & fitness app that plays like a game",
-    "habitsIntro": "Your Daily Habits",
-    "habitsIntroDesc": "Complete habits to earn XP, level up, and keep your streaks alive",
-    "fitnessIntro": "Your Fitness",
-    "fitnessIntroDesc": "Log workouts, weights, and personal records, and track water and meals",
-    "journeyIntro": "The Hero's Journey",
-    "journeyIntroDesc": "Complete 80% of your habits daily to unlock a battle and reclaim the Golden Harvest Seed from the Season-Eater",
+    "welcomeDesc": "Every habit you complete and every workout you log makes your hero stronger. Consistency beats perfection",
     "heroName": "Name your hero",
     "heroNameDesc": "This hero grows with the strength of your habits — every real achievement makes them stronger",
     "defaultHeroName": "Harvest Hero",
     "start": "Begin the Journey",
-    "next": "Next"
+    "next": "Next",
+    "pickHabits": "Pick your first habits",
+    "pickHabitsDesc": "Start with three small ones, you can change them later (up to 5)",
+    "starter": {
+      "pray": "Pray on time",
+      "quran": "Read Quran",
+      "read": "Read 10 pages",
+      "learn": "Learn something new for 15 min",
+      "exercise": "Workout",
+      "walk": "Walk 20 minutes",
+      "journal": "Daily journal",
+      "sleep": "Sleep before midnight"
+    }
   },
   "quotes": {
     "habitDone": [
@@ -292,5 +307,13 @@
     "legPress": "Leg Press",
     "lateralRaise": "Lateral Raise",
     "hipThrust": "Hip Thrust"
+  },
+  "reminder": {
+    "section": "Daily reminder",
+    "hint": "Adds a daily event to your phone's calendar, so it alerts you even when the app is closed",
+    "add": "Add reminder to calendar",
+    "title": "Hasad: time for your habits 🌾",
+    "description": "Open Hasad and complete your habits to power up your hero",
+    "homeCta": "Add a daily reminder so you don't forget"
   }
 }

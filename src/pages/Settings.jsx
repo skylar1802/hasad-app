@@ -1,13 +1,27 @@
 import { useTranslation } from 'react-i18next';
 import PageLayout from '../components/Layout/PageLayout';
 import { useSettingsStore } from '../stores/settingsStore';
+import { useState } from 'react';
 import i18n from '../i18n';
+import { downloadReminder } from '../utils/reminderIcs';
 
 const WATER_OPTIONS = [6, 8, 10, 12];
 
 export default function Settings() {
   const { t } = useTranslation();
   const { language, theme, waterGoal, setLanguage, setTheme, setWaterGoal } = useSettingsStore();
+
+  const [reminderTime, setReminderTime] = useState('20:00');
+
+  const handleReminder = () => {
+    localStorage.setItem('hasad.reminderAdded', '1');
+    downloadReminder({
+      time: reminderTime,
+      title: t('reminder.title'),
+      description: t('reminder.description'),
+      url: window.location.origin + '/hasad-app/',
+    });
+  };
 
   const handleLanguageChange = (lang) => {
     setLanguage(lang);
@@ -40,6 +54,18 @@ export default function Settings() {
           <ToggleGroup value={waterGoal} onChange={setWaterGoal}
             options={WATER_OPTIONS.map((n) => ({ value: n, label: `${n} 🥤` }))}
           />
+        </Section>
+
+        <Section label={`⏰ ${t('reminder.section')}`}>
+          <p className="text-[11px] text-gray-500 dark:text-gray-400 mb-2 leading-relaxed">{t('reminder.hint')}</p>
+          <div className="flex gap-2">
+            <input type="time" value={reminderTime} onChange={(e) => setReminderTime(e.target.value)}
+              className="px-3 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100" />
+            <button onClick={handleReminder}
+              className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
+              {t('reminder.add')}
+            </button>
+          </div>
         </Section>
       </div>
     </PageLayout>
