@@ -4,6 +4,11 @@ import { getLocalDateKey, addDays } from '../utils/dateUtils';
 import { habitsScheduledOn, completionRateOn } from '../utils/habitSchedule';
 
 export const COACH_MODEL = 'claude-opus-5-5';
+// Used when the key is an OpenRouter key (sk-or-...).
+export const OPENROUTER_MODEL = 'anthropic/claude-sonnet-5.5';
+const OPENROUTER_URL = 'https://openrouter.ai/api/v1/chat/completions';
+
+export const isOpenRouterKey = (key) => key.startsWith('sk-or-');
 const KEY_STORAGE = 'hasad.anthropicKey';
 
 // The key lives only in this browser (localStorage) and is sent only to
@@ -69,8 +74,14 @@ export async function buildUserContext() {
 // Streams a reply. `history` is [{ role: 'user'|'assistant', content: string }].
 // Calls onText(fullTextSoFar) as text arrives; resolves to the final text.
 export async function streamCoachReply(history, onText) {
-  const client = new Anthropic({ apiKey: getApiKey(), dangerouslyAllowBrowser: true });
   const context = await buildUserContext();
+  const system = `${SYSTEM_PROMPT}\n\nبيانات المستخدم الحالية:\n${context}`;
+  if (isOpenRouterKey(getApiKey())) return streamOpenRouter(system, history, onText);
+  return streamAnthropic(context, history, onText);
+}
+
+async function streamAnthropic(context, history, onText) {
+  const client = new Anthropic({ apiKey: getApiKey(), dangerouslyAllowBrowser: true });
 
   const stream = client.beta.messages.stream({
     model: COACH_MODEL,
@@ -93,6 +104,64 @@ export async function streamCoachReply(history, onText) {
   const final = await stream.finalMessage();
   if (final.stop_reason === 'refusal' && !text) throw new CoachError('refusal');
   return text;
+}
+
+// OpenRouter's OpenAI-style streaming endpoint, read as server-sent events.
+async function streamOpenRouter(system, history, onText) {
+  let res;
+  try {
+    res = await fetch(OPENROUTER_URL, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${getApiKey()}`,
+        'Content-Type': 'application/json',
+        'X-Title': 'Hasad',
+      },
+      body: JSON.stringify({
+        model: OPENROUTER_MODEL,
+        stream: true,
+        max_tokens: 2000,
+        messages: [{ role: 'system', content: system }, ...history],
+      }),
+    });
+  } catch {
+    throw new CoachError('offline');
+  }
+  if (!res.ok) throw new CoachError(httpErrorKind(res.status));
+
+  const reader = res.body.getReader();
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    buffer += decoder.decode(value, { stream: true });
+    const lines = buffer.split('\n');
+    buffer = lines.pop();
+    for (const raw of lines) {
+      const line = raw.trim();
+      if (!line.startsWith('data:')) continue; // skips ": OPENROUTER PROCESSING" comments
+      const data = line.slice(5).trim();
+      if (data === '[DONE]') return text;
+      let chunk;
+      try { chunk = JSON.parse(data); } catch { continue; }
+      if (chunk.error) throw new CoachError(httpErrorKind(chunk.error.code));
+      const delta = chunk.choices?.[0]?.delta?.content;
+      if (delta) {
+        text += delta;
+        onText(text);
+      }
+    }
+  }
+  return text;
+}
+
+function httpErrorKind(status) {
+  if (status === 401 || status === 403) return 'badKey';
+  if (status === 402) return 'billing';
+  if (status === 429) return 'rateLimit';
+  return 'generic';
 }
 
 export class CoachError extends Error {

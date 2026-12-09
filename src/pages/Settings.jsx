@@ -80,13 +80,13 @@ export default function Settings() {
         <Section label={`🤖 ${t('coach.keySection')}`}>
           <p className="text-[11px] text-gray-500 dark:text-gray-400 mb-2 leading-relaxed">
             {t('coach.keyHint')}{' '}
-            <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noreferrer" className="text-amber-600 underline">
+            <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer" className="text-amber-600 underline">
               {t('coach.getKey')}
             </a>
           </p>
           <div className="flex gap-2">
             <input type="password" dir="ltr" value={apiKey} onChange={(e) => setApiKeyInput(e.target.value)}
-              placeholder="sk-ant-..." autoComplete="off"
+              placeholder="sk-or-... / sk-ant-..." autoComplete="off"
               className="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100" />
             <button onClick={saveKey}
               className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">

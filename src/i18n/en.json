@@ -322,12 +322,12 @@
     "intro": "I can see your habits and progress. Ask me anything about staying consistent.",
     "placeholder": "Type your question…",
     "send": "Send",
-    "needKey": "The coach needs a Claude API key",
+    "needKey": "The coach needs an API key",
     "needKeyDesc": "Add your key once in Settings. It stays on this device and is sent only to Anthropic.",
     "goSettings": "Go to Settings",
     "keySection": "AI coach key",
-    "keyHint": "Stored on this device only and sent directly to Anthropic. Each message costs a fraction of a cent from your account.",
-    "getKey": "Get a key",
+    "keyHint": "Paste an OpenRouter key (sk-or-...) or an Anthropic key (sk-ant-...). Stored on this device only and sent directly to the provider. Each message costs about a cent or less.",
+    "getKey": "Get an OpenRouter key",
     "saveKey": "Save",
     "suggestions": {
       "planToday": "Give me a simple plan for today",
@@ -338,7 +338,7 @@
       "badKey": "The key is invalid. Check it in Settings.",
       "rateLimit": "Too many requests, try again in a minute.",
       "offline": "No internet connection.",
-      "billing": "Your Anthropic account has no credit.",
+      "billing": "Your account is out of credit.",
       "refusal": "The coach couldn't answer that.",
       "generic": "Something went wrong, try again."
     }
