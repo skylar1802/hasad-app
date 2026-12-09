@@ -315,5 +315,32 @@
     "title": "Hasad: time for your habits 🌾",
     "description": "Open Hasad and complete your habits to power up your hero",
     "homeCta": "Add a daily reminder so you don't forget"
+  },
+  "coach": {
+    "title": "Hasad Coach",
+    "homeCta": "Ask your AI coach",
+    "intro": "I can see your habits and progress. Ask me anything about staying consistent.",
+    "placeholder": "Type your question…",
+    "send": "Send",
+    "needKey": "The coach needs a Claude API key",
+    "needKeyDesc": "Add your key once in Settings. It stays on this device and is sent only to Anthropic.",
+    "goSettings": "Go to Settings",
+    "keySection": "AI coach key",
+    "keyHint": "Stored on this device only and sent directly to Anthropic. Each message costs a fraction of a cent from your account.",
+    "getKey": "Get a key",
+    "saveKey": "Save",
+    "suggestions": {
+      "planToday": "Give me a simple plan for today",
+      "whyStuck": "Why do I stop after a few days?",
+      "newHabit": "Suggest a small new habit for me"
+    },
+    "errors": {
+      "badKey": "The key is invalid. Check it in Settings.",
+      "rateLimit": "Too many requests, try again in a minute.",
+      "offline": "No internet connection.",
+      "billing": "Your Anthropic account has no credit.",
+      "refusal": "The coach couldn't answer that.",
+      "generic": "Something went wrong, try again."
+    }
   }
 }

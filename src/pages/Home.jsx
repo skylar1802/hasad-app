@@ -100,6 +100,11 @@ export default function Home() {
         </Link>
       )}
 
+      <Link to="/coach"
+        className="flex items-center justify-center gap-2 mb-4 p-3 rounded-xl bg-purple-50 dark:bg-purple-900/15 border border-purple-200 dark:border-purple-800 text-xs text-purple-700 dark:text-purple-300 font-bold">
+        🤖 {t('coach.homeCta')}
+      </Link>
+
       {!localStorage.getItem('hasad.reminderAdded') && (
         <Link to="/settings"
           className="block mb-4 p-3 rounded-xl bg-sky-50 dark:bg-sky-900/15 border border-sky-200 dark:border-sky-800 text-xs text-sky-700 dark:text-sky-300 text-center font-medium">

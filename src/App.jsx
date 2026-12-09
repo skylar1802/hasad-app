@@ -1,5 +1,5 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, lazy, Suspense } from 'react';
 import BottomNav from './components/Layout/BottomNav';
 import Home from './pages/Home';
 import Habits from './pages/Habits';
@@ -9,6 +9,8 @@ import Battle from './pages/Battle';
 import Dashboard from './pages/Dashboard';
 import Onboarding from './pages/Onboarding';
 import Settings from './pages/Settings';
+// Lazy so the Claude SDK only loads when the coach is opened.
+const Coach = lazy(() => import('./pages/Coach'));
 import { seedDatabase } from './db/seed';
 import { useSettingsStore } from './stores/settingsStore';
 import './i18n';
@@ -46,6 +48,7 @@ export default function App() {
         <Route path="/journey/battle" element={<Battle />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/coach" element={<Suspense fallback={null}><Coach /></Suspense>} />
       </Routes>
       <BottomNav />
     </BrowserRouter>
