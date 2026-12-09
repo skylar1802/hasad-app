@@ -4,6 +4,7 @@ import { useSettingsStore } from '../stores/settingsStore';
 import { useState } from 'react';
 import i18n from '../i18n';
 import { downloadReminder } from '../utils/reminderIcs';
+import { getApiKey, setApiKey } from '../ai/coach';
 
 const WATER_OPTIONS = [6, 8, 10, 12];
 
@@ -12,6 +13,14 @@ export default function Settings() {
   const { language, theme, waterGoal, setLanguage, setTheme, setWaterGoal } = useSettingsStore();
 
   const [reminderTime, setReminderTime] = useState('20:00');
+  const [apiKey, setApiKeyInput] = useState(getApiKey());
+  const [keySaved, setKeySaved] = useState(false);
+
+  const saveKey = () => {
+    setApiKey(apiKey);
+    setKeySaved(true);
+    setTimeout(() => setKeySaved(false), 2000);
+  };
 
   const handleReminder = () => {
     localStorage.setItem('hasad.reminderAdded', '1');
@@ -64,6 +73,24 @@ export default function Settings() {
             <button onClick={handleReminder}
               className="flex-1 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold transition-colors">
               {t('reminder.add')}
+            </button>
+          </div>
+        </Section>
+
+        <Section label={`🤖 ${t('coach.keySection')}`}>
+          <p className="text-[11px] text-gray-500 dark:text-gray-400 mb-2 leading-relaxed">
+            {t('coach.keyHint')}{' '}
+            <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noreferrer" className="text-amber-600 underline">
+              {t('coach.getKey')}
+            </a>
+          </p>
+          <div className="flex gap-2">
+            <input type="password" dir="ltr" value={apiKey} onChange={(e) => setApiKeyInput(e.target.value)}
+              placeholder="sk-or-... / sk-ant-..." autoComplete="off"
+              className="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800 text-sm text-gray-900 dark:text-gray-100" />
+            <button onClick={saveKey}
+              className="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold">
+              {keySaved ? '✓' : t('coach.saveKey')}
             </button>
           </div>
         </Section>
